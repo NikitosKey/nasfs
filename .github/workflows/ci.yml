@@ -232,7 +232,10 @@ jobs:
   pages:
     name: Documentation Pages
     needs: [changes, status]
-    if: needs.changes.outputs.publish == 'true'
+    # CI status validates intentionally skipped build jobs on documentation-only pushes.
+    if: >-
+      !cancelled() && needs.changes.result == 'success' &&
+      needs.status.result == 'success' && needs.changes.outputs.publish == 'true'
     permissions:
       contents: write
       pages: write
