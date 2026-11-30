@@ -1,0 +1,25 @@
+var searchData=
+[
+  ['daemon_2ec_0',['daemon.c',['../daemon_8c.html',1,'']]],
+  ['daemon_2eh_1',['daemon.h',['../daemon_8h.html',1,'']]],
+  ['daemon_5fmode_2',['daemon_mode',['../structserver__config__t.html#aec781c8ff1aacf10bcfd8d44e82f5f3c',1,'server_config_t']]],
+  ['daemon_5fnotify_5fready_3',['daemon_notify_ready',['../daemon_8h.html#a73bb2539a8d382ce2bdbbea6b42f5097',1,'daemon_notify_ready(int status_fd):&#160;daemon.c'],['../daemon_8c.html#a73bb2539a8d382ce2bdbbea6b42f5097',1,'daemon_notify_ready(int status_fd):&#160;daemon.c']]],
+  ['daemonize_4',['daemonize',['../daemon_8h.html#aca64f7d04c0b571bef36fe7e9d7eafcd',1,'daemonize(const char *pid_path):&#160;daemon.c'],['../daemon_8c.html#aca64f7d04c0b571bef36fe7e9d7eafcd',1,'daemonize(const char *pid_path):&#160;daemon.c']]],
+  ['default_5fkex_5falgorithms_5',['DEFAULT_KEX_ALGORITHMS',['../client_2src_2main_8c.html#ad232345f24a71fc7897b59d9101d74b9',1,'main.c']]],
+  ['defaults_2eh_6',['defaults.h',['../defaults_8h.html',1,'']]],
+  ['device_7',['device',['../structnasfs__client__t_1_1_0fstruct_0e_8published__downloads.html#a6618faba2a66cfda9e88b787d8800d5c',1,'nasfs_client_t::[struct].published_downloads']]],
+  ['digest_8',['digest',['../structnasfs__client__version__t.html#a3c9dfa6204eb2cbd41d0cfae6dcf28e2',1,'nasfs_client_version_t::digest'],['../structnasfs__attempt__t.html#aab7040ad208662801efc12f933ddd9fe',1,'nasfs_attempt_t::digest']]],
+  ['directory_9',['directory',['../structnasfs__version__store__t.html#a79842185273c830d84590ba83931c72a',1,'nasfs_version_store_t']]],
+  ['documentation_10',['Documentation',['../index.html#documentation',1,'']]],
+  ['download_5fdirectory_11',['download_directory',['../structclient__transfer__t.html#a742b05453dd5bf6a44ad4cd67e3f3780',1,'client_transfer_t']]],
+  ['download_5fhad_5fdestination_12',['download_had_destination',['../structclient__transfer__t.html#ad07fa9b9046c045e473be6dfa197018f',1,'client_transfer_t']]],
+  ['download_5finitial_5fdestination_13',['download_initial_destination',['../structclient__transfer__t.html#a1071065f081c2aed33d07afdd081a882',1,'client_transfer_t']]],
+  ['download_5fjournal_5fdata_14',['DOWNLOAD_JOURNAL_DATA',['../client_8c.html#a21a5b1180f9bd368659b716822b0c247',1,'client.c']]],
+  ['download_5fjournal_5foffset_15',['DOWNLOAD_JOURNAL_OFFSET',['../client_8c.html#a9ddfe0d291bfdc2452ed8c65ae42e352',1,'client.c']]],
+  ['download_5fname_16',['download_name',['../structclient__transfer__t.html#a3a31a39770d0c2d4d07df2e31e11412e',1,'client_transfer_t']]],
+  ['download_5fparent_17',['download_parent',['../structclient__transfer__t.html#ad7c5e5ac81eee7e2440ec6fc6653f7e6',1,'client_transfer_t']]],
+  ['download_5fstaging_18',['download_staging',['../structclient__transfer__t.html#aa9e4eddec4b71a26d283657454b22116',1,'client_transfer_t']]],
+  ['download_5fstaging_5fname_19',['download_staging_name',['../structclient__transfer__t.html#a62982e64c87631121ee70dba2b1cb3c6',1,'client_transfer_t']]],
+  ['download_5ftemp_5fname_20',['download_temp_name',['../structclient__transfer__t.html#a1bb0810f52a8ed21ed9c9692711b8994',1,'client_transfer_t']]],
+  ['durable_5fsequence_21',['durable_sequence',['../structnasfs__file__service__t.html#a024d5281da2508d048be8cb14f5c4997',1,'nasfs_file_service_t']]]
+];

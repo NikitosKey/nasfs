@@ -1,0 +1,27 @@
+var annotated_dup =
+[
+    [ "checkpoint_request_t", "structcheckpoint__request__t.html", "structcheckpoint__request__t" ],
+    [ "cli_output_t", "structcli__output__t.html", "structcli__output__t" ],
+    [ "client_session", "structclient__session.html", "structclient__session" ],
+    [ "client_session_t", "structclient__session__t.html", null ],
+    [ "client_transfer_t", "structclient__transfer__t.html", "structclient__transfer__t" ],
+    [ "file_request_t", "structfile__request__t.html", "structfile__request__t" ],
+    [ "nasfs_attempt_t", "structnasfs__attempt__t.html", "structnasfs__attempt__t" ],
+    [ "nasfs_auth_payload_t", "structnasfs__auth__payload__t.html", "structnasfs__auth__payload__t" ],
+    [ "nasfs_block_meta_t", "structnasfs__block__meta__t.html", "structnasfs__block__meta__t" ],
+    [ "nasfs_client_options_t", "structnasfs__client__options__t.html", "structnasfs__client__options__t" ],
+    [ "nasfs_client_request_t", "structnasfs__client__request__t.html", "structnasfs__client__request__t" ],
+    [ "nasfs_client_result_t", "structnasfs__client__result__t.html", "structnasfs__client__result__t" ],
+    [ "nasfs_client_t", "structnasfs__client__t.html", "structnasfs__client__t" ],
+    [ "nasfs_client_version_t", "structnasfs__client__version__t.html", "structnasfs__client__version__t" ],
+    [ "nasfs_file_access_t", "structnasfs__file__access__t.html", "structnasfs__file__access__t" ],
+    [ "nasfs_file_service_t", "structnasfs__file__service__t.html", "structnasfs__file__service__t" ],
+    [ "nasfs_frame_t", "structnasfs__frame__t.html", "structnasfs__frame__t" ],
+    [ "nasfs_fs_ctx_t", "structnasfs__fs__ctx__t.html", "structnasfs__fs__ctx__t" ],
+    [ "nasfs_version_header_t", "structnasfs__version__header__t.html", "structnasfs__version__header__t" ],
+    [ "nasfs_version_store_t", "structnasfs__version__store__t.html", "structnasfs__version__store__t" ],
+    [ "nasfs_write_ctx_t", "structnasfs__write__ctx__t.html", "structnasfs__write__ctx__t" ],
+    [ "open_request_t", "structopen__request__t.html", "structopen__request__t" ],
+    [ "publish_request_t", "structpublish__request__t.html", "structpublish__request__t" ],
+    [ "server_config_t", "structserver__config__t.html", "structserver__config__t" ]
+];

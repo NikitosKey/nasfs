@@ -1,0 +1,26 @@
+var structclient__session =
+[
+    [ "auth_context", "structclient__session.html#a8cbec232e44769439ebb160c886f5f17", null ],
+    [ "cipher_algorithm", "structclient__session.html#ac77da9dc77cebc4c45201f9ba467f4ca", null ],
+    [ "files", "structclient__session.html#a906c63381d0c2d8b076f2c47ba7cc412", null ],
+    [ "handle", "structclient__session.html#aff9ce83815174bdf625713b4ae1c184c", null ],
+    [ "handle_closed", "structclient__session.html#a460b51bd71e66e58d0c575212505c21a", null ],
+    [ "handshake_transcript", "structclient__session.html#a6121b21cf01d5148ef00bf42e90524bf", null ],
+    [ "is_secure", "structclient__session.html#a6cced6e096bb29aa6b143680d4ba03e0", null ],
+    [ "kem", "structclient__session.html#a531b8638adc9ec7d4820e314fb8e7019", null ],
+    [ "kem_secret_key", "structclient__session.html#ac7b3818aff5e74171411adc61c464caf", null ],
+    [ "kex_algorithm", "structclient__session.html#ab6f69fdf21ba932979139ad7449dd4e5", null ],
+    [ "last_activity", "structclient__session.html#acfc57549a96c6a600f4f0d6d8f8b62c7", null ],
+    [ "pake_expected_proof", "structclient__session.html#ad8abb4ec7c1a9dc24217f5a2d192c20f", null ],
+    [ "pake_method", "structclient__session.html#abbebc1aa5638d54b7526e01584dba749", null ],
+    [ "pake_username", "structclient__session.html#ac232c40a6c97b95fbbc4ac6bfd7055cf", null ],
+    [ "read_paused", "structclient__session.html#af070e9f25baa152d3844c4723ec99fd5", null ],
+    [ "recv_buffer", "structclient__session.html#a2aae57d4b92981027e5a6463c6558c89", null ],
+    [ "recv_capacity", "structclient__session.html#a6c7c62677f45af0311059593957033ea", null ],
+    [ "recv_crypto_state", "structclient__session.html#a6da73fdeff6aa825e8928144d217107a", null ],
+    [ "recv_length", "structclient__session.html#a7e8160d266281b07455a5b62a20e214d", null ],
+    [ "send_crypto_state", "structclient__session.html#a708ffee055130efc50c1f85c9b3c91e3", null ],
+    [ "shared_secret", "structclient__session.html#a7d9a6f4531e9d65f3317ab9598cac9e7", null ],
+    [ "shared_secret_len", "structclient__session.html#a02a903855b37d0ea7cc7f7f18725f525", null ],
+    [ "state", "structclient__session.html#a4cd22d6e4d7e5724bb909db9f09e1cbf", null ]
+];

@@ -1,0 +1,36 @@
+var version_8h =
+[
+    [ "nasfs_version_header_t", "structnasfs__version__header__t.html", "structnasfs__version__header__t" ],
+    [ "NASFS_OBJECT_ID_SIZE", "version_8h.html#a941fca9d8dd3270d6f17f460760ace53", null ],
+    [ "NASFS_VERSION_BLOCK_TAG", "version_8h.html#ac9f836e5c6a7269a570bebb03348ee97", null ],
+    [ "NASFS_VERSION_DATA_OFFSET", "version_8h.html#a0b73d44fbea698cffdbc8516c53e3431", null ],
+    [ "NASFS_VERSION_DIGEST_SIZE", "version_8h.html#a22775fb5fb9691600eff61d3179d1cf4", null ],
+    [ "NASFS_VERSION_EXCLUSIVE", "version_8h.html#acd73698eb5e924b32f468bb200e95ff9", null ],
+    [ "NASFS_VERSION_GET_INDEXED", "version_8h.html#a84c9f648447bd06dfa110f34c9b6ada5", null ],
+    [ "NASFS_VERSION_GET_SIZE", "version_8h.html#adfe762761d1d626bc59f58a72c4977f1", null ],
+    [ "NASFS_VERSION_HEADER_SIZE", "version_8h.html#aed14daa951d9bd12375690876c372fdb", null ],
+    [ "NASFS_VERSION_MAX_BLOCK", "version_8h.html#a79ac46eaa885612e70cb46b06f4f2b43", null ],
+    [ "NASFS_VERSION_MIN_BLOCK", "version_8h.html#a61025455cafe43a6a9456e74e3ed2dbb", null ],
+    [ "NASFS_VERSION_PROOF_SIZE", "version_8h.html#a79d215526d7ddbb1545f91e9f490bfa0", null ],
+    [ "NASFS_VERSION_REQUEST", "version_8h.html#ac172f62cd77e1456addfeb92266f0fc9", null ],
+    [ "nasfs_version_hash_t", "version_8h.html#a4a13394504efec72478d0de4780531d7", [
+      [ "NASFS_VERSION_BLAKE2B", "version_8h.html#a4a13394504efec72478d0de4780531d7ab7555f9357f28e17f9272a90484911d9", null ],
+      [ "NASFS_VERSION_SHA256", "version_8h.html#a4a13394504efec72478d0de4780531d7ace7ee7ead7daf4ad1fec7cf6532ac2cd", null ],
+      [ "NASFS_VERSION_BLAKE3", "version_8h.html#a4a13394504efec72478d0de4780531d7a84d6d736f95ac105d35e49f7c722c2dc", null ]
+    ] ],
+    [ "nasfs_version_block_count", "version_8h.html#adb7688f2958c41cef1e5132aa3c9447a", null ],
+    [ "nasfs_version_data_sequence", "version_8h.html#ad0f15c745036e2ab6d1dc6736bf35e8f", null ],
+    [ "nasfs_version_decode", "version_8h.html#a5f7484d548831ed84cf8cf26848c8362", null ],
+    [ "nasfs_version_encode", "version_8h.html#aa2f0958b6f6c08c0d16fff2c14cb5729", null ],
+    [ "nasfs_version_file_size", "version_8h.html#a4d4a6681598fbcdd6f86a4343e774720", null ],
+    [ "nasfs_version_group", "version_8h.html#a5cfdcafd24ce50cde9baebc0f596a578", null ],
+    [ "nasfs_version_hash_block", "version_8h.html#af6e18af99fa7f6a2e5e0277dcb6846db", null ],
+    [ "nasfs_version_index_add", "version_8h.html#a2597203ff03ebfe120f20648157e845a", null ],
+    [ "nasfs_version_index_final", "version_8h.html#a523ee376fa2f420b649859a974d7f4e0", null ],
+    [ "nasfs_version_index_init", "version_8h.html#abf5cd76908fdaf4146212af986df1fde", null ],
+    [ "nasfs_version_is_parity", "version_8h.html#ad037c8aa3c0d15d0d7b5eca277202a98", null ],
+    [ "nasfs_version_record", "version_8h.html#a09fe7cccc01bed67defeeedb558921d2", null ],
+    [ "nasfs_version_record_count", "version_8h.html#a337633b4adf3066f068ea887ca4d7bec", null ],
+    [ "nasfs_version_sign", "version_8h.html#a95c04740a225e72dbdfde6e70ff93a3a", null ],
+    [ "nasfs_version_verify", "version_8h.html#af51b2716dc72ebf3a8b59669ded263ca", null ]
+];

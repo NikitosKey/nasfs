@@ -1,0 +1,25 @@
+var structnasfs__client__options__t =
+[
+    [ "auth_method", "structnasfs__client__options__t.html#afea2cd8766390f886ea0e1a8b210377e", null ],
+    [ "auth_password", "structnasfs__client__options__t.html#a406f7be6f8d8af4d5c97001b896e9c22", null ],
+    [ "auth_sig_algorithm", "structnasfs__client__options__t.html#afaba941f591a9bc3cf6bb7ba02dd01b5", null ],
+    [ "auth_user", "structnasfs__client__options__t.html#a63fce3b26acab1370ded6412049cef2a", null ],
+    [ "author_key", "structnasfs__client__options__t.html#ac66ff01788eff7a013737a58440b4db6", null ],
+    [ "block_size", "structnasfs__client__options__t.html#af97194d10fe6612a3664bcd356e50b98", null ],
+    [ "callback_data", "structnasfs__client__options__t.html#a65975647e9fc2885ddeb8315cfafdf4f", null ],
+    [ "cipher_algorithms", "structnasfs__client__options__t.html#a945c00f44467290f915ae06aefb4a7e1", null ],
+    [ "ecc", "structnasfs__client__options__t.html#a4bfdfebeee1701a3a0dfcd900ec760db", null ],
+    [ "encryption_password", "structnasfs__client__options__t.html#ae4c28ab65a89f9afd4e9f97e3897a701", null ],
+    [ "expected_digest", "structnasfs__client__options__t.html#a2edabb099bd39749bb326268a0a5548f", null ],
+    [ "file_cipher", "structnasfs__client__options__t.html#a37c9cdcadeb8606ad298c9e7190e2673", null ],
+    [ "file_hash", "structnasfs__client__options__t.html#af0d5c8fff9073ffe864e2ebc5fc8c82d", null ],
+    [ "home", "structnasfs__client__options__t.html#a0be0b4b7f9ff2e3a962365afbdde5bbb", null ],
+    [ "identity_file", "structnasfs__client__options__t.html#a57a3841e2b7e4314a783e2578f7fb44e", null ],
+    [ "ip", "structnasfs__client__options__t.html#aa0bab0cf4ecdadd1d5af010bdb5c70ab", null ],
+    [ "kex_algorithms", "structnasfs__client__options__t.html#a70fba6db8d0fbbd7605eca68a3b170b9", null ],
+    [ "notify", "structnasfs__client__options__t.html#a91988948dcb2bb37237d932608966831", null ],
+    [ "port", "structnasfs__client__options__t.html#a76364357ca057670cfd736c8bde87030", null ],
+    [ "server_pin", "structnasfs__client__options__t.html#a93e2ea67883845007894d0639f99c383", null ],
+    [ "should_cancel", "structnasfs__client__options__t.html#a36aca776fd6e31400c89aedde6bf66f1", null ],
+    [ "watch_signals", "structnasfs__client__options__t.html#a2869dc7f9c4b328906453e167091d9c0", null ]
+];

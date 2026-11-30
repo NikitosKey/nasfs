@@ -1,0 +1,27 @@
+var searchData=
+[
+  ['pake_5fexpected_5fproof_0',['pake_expected_proof',['../structclient__session.html#ad8abb4ec7c1a9dc24217f5a2d192c20f',1,'client_session']]],
+  ['pake_5fmethod_1',['pake_method',['../structclient__session.html#abbebc1aa5638d54b7526e01584dba749',1,'client_session']]],
+  ['pake_5fproof_2',['pake_proof',['../structnasfs__auth__payload__t.html#ad2c395782c023c24b73ab8cd1557f1af',1,'nasfs_auth_payload_t']]],
+  ['pake_5fproof_5flen_3',['pake_proof_len',['../structnasfs__auth__payload__t.html#ab9e7a5971dfe6080b3243eb77411d385',1,'nasfs_auth_payload_t']]],
+  ['pake_5fusername_4',['pake_username',['../structclient__session.html#ac232c40a6c97b95fbbc4ac6bfd7055cf',1,'client_session']]],
+  ['pake_5fw_5',['pake_w',['../structnasfs__client__t.html#af284d03f82ce1f58f35c764baf0f0703',1,'nasfs_client_t']]],
+  ['pake_5fx_6',['pake_X',['../structnasfs__client__t.html#abe063f969b71344666d993fc21bd09fd',1,'nasfs_client_t']]],
+  ['pake_5fx_7',['pake_x',['../structnasfs__client__t.html#a00194309bd3442150d8d33bee20cd2f2',1,'nasfs_client_t']]],
+  ['parent_8',['parent',['../structnasfs__version__header__t.html#a8bd785ad698eeb59ac89dfbef4e2f944',1,'nasfs_version_header_t']]],
+  ['parity_9',['parity',['../structclient__transfer__t.html#a699c7af8d2ad147b79457332164dd21b',1,'client_transfer_t']]],
+  ['partial_10',['partial',['../structclient__transfer__t.html#a2d49afb6283f2f61701b24527015956b',1,'client_transfer_t']]],
+  ['payload_11',['payload',['../structnasfs__frame__t.html#a451e465f8e23f9c90fb595820b02aeb1',1,'nasfs_frame_t']]],
+  ['payload_5flen_12',['payload_len',['../structnasfs__frame__t.html#a8c58b47965db60c5d1012fbbe40b9637',1,'nasfs_frame_t']]],
+  ['pending_5ffs_13',['pending_fs',['../structnasfs__file__service__t.html#a514a5543862d21af5d02b0f68626de27',1,'nasfs_file_service_t']]],
+  ['pid_5ffile_14',['pid_file',['../structserver__config__t.html#abd8812d9cbe859c3ababd3250b722cbd',1,'server_config_t']]],
+  ['port_15',['port',['../structnasfs__client__options__t.html#a76364357ca057670cfd736c8bde87030',1,'nasfs_client_options_t::port'],['../structserver__config__t.html#a5e4dd1c436857497cfc018158d78845d',1,'server_config_t::port']]],
+  ['proof_16',['proof',['../structnasfs__file__service__t.html#a8f926a2969355b6fa47ec05b99198dac',1,'nasfs_file_service_t']]],
+  ['pubkey_5fauth_5falgorithms_17',['pubkey_auth_algorithms',['../structserver__config__t.html#a7f1b9e4d41b3b27cbe3a0f689218b69e',1,'server_config_t']]],
+  ['public_5fkey_18',['public_key',['../structnasfs__auth__payload__t.html#ad7625ae47ece8633efc4a950324fc4f6',1,'nasfs_auth_payload_t']]],
+  ['public_5fkey_5flen_19',['public_key_len',['../structnasfs__auth__payload__t.html#a62efa2579004f1e629f192a3491f0b63',1,'nasfs_auth_payload_t']]],
+  ['published_5fdownloads_20',['published_downloads',['../structnasfs__client__t.html#abd68e4c07d3a452520a11be6d0d3afac',1,'nasfs_client_t']]],
+  ['put_5fack_5fpending_21',['put_ack_pending',['../structclient__transfer__t.html#a121e02e0da111bb5dde6b1d7618a9656',1,'client_transfer_t']]],
+  ['put_5fdraining_22',['put_draining',['../structnasfs__file__service__t.html#aef98f67a290db9caac4c095460474050',1,'nasfs_file_service_t']]],
+  ['put_5fresult_5fpending_23',['put_result_pending',['../structclient__transfer__t.html#aa23d2efb77459f73811d010b28d780fb',1,'client_transfer_t']]]
+];

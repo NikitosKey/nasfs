@@ -1,0 +1,94 @@
+/*
+ @licstart  The following is the entire license notice for the JavaScript code in this file.
+
+ The MIT License (MIT)
+
+ Copyright (C) 1997-2020 by Dimitri van Heesch
+
+ Permission is hereby granted, free of charge, to any person obtaining a copy of this software
+ and associated documentation files (the "Software"), to deal in the Software without restriction,
+ including without limitation the rights to use, copy, modify, merge, publish, distribute,
+ sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is
+ furnished to do so, subject to the following conditions:
+
+ The above copyright notice and this permission notice shall be included in all copies or
+ substantial portions of the Software.
+
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING
+ BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+ NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+ DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+ @licend  The above is the entire license notice for the JavaScript code in this file
+*/
+var NAVTREE =
+[
+  [ "NASFS", "index.html", [
+    [ "Why NASFS?", "index.html#why-nasfs", null ],
+    [ "Quick start", "index.html#quick-start", null ],
+    [ "Documentation", "index.html#documentation", null ],
+    [ "Contributing to NASFS", "md_CONTRIBUTING.html", null ],
+    [ "Сборка, запуск и эксплуатация NASFS", "md_docs_2OPERATIONS.html", [
+      [ "Варианты сборки", "md_docs_2OPERATIONS.html#варианты-сборки", null ],
+      [ "Серверный конфиг", "md_docs_2OPERATIONS.html#серверный-конфиг", null ],
+      [ "Локальная настройка", "md_docs_2OPERATIONS.html#локальная-настройка", [
+        [ "Вход по ключу", "md_docs_2OPERATIONS.html#вход-по-ключу", null ]
+      ] ],
+      [ "Границы доступа", "md_docs_2OPERATIONS.html#границы-доступа", null ],
+      [ "Запуск и остановка", "md_docs_2OPERATIONS.html#запуск-и-остановка", null ],
+      [ "Ключевой материал и окружение", "md_docs_2OPERATIONS.html#ключевой-материал-и-окружение", [
+        [ "Выбор CLI", "md_docs_2OPERATIONS.html#выбор-cli", null ]
+      ] ],
+      [ "Проверки, CI и измерения", "md_docs_2OPERATIONS.html#проверки-ci-и-измерения", null ],
+      [ "Локальные проверки", "md_docs_2OPERATIONS.html#локальные-проверки", null ],
+      [ "Где искать причину сбоя", "md_docs_2OPERATIONS.html#где-искать-причину-сбоя", null ]
+    ] ],
+    [ "Протокол, защищённый канал и вход", "md_docs_2PROTOCOL.html", [
+      [ "Фрейминг поверх TCP", "md_docs_2PROTOCOL.html#фрейминг-поверх-tcp", null ],
+      [ "Установление соединения", "md_docs_2PROTOCOL.html#установление-соединения", null ],
+      [ "Кадры рукопожатия и входа", "md_docs_2PROTOCOL.html#кадры-рукопожатия-и-входа", null ],
+      [ "AUTH и состояние сервера", "md_docs_2PROTOCOL.html#auth-и-состояние-сервера", null ]
+    ] ],
+    [ "Версионные передачи NASFS", "md_docs_2VERSIONED__TRANSFERS.html", [
+      [ "PUT", "md_docs_2VERSIONED__TRANSFERS.html#put", null ],
+      [ "GET и очистка", "md_docs_2VERSIONED__TRANSFERS.html#get-и-очистка", null ],
+      [ "Восстановление ECC", "md_docs_2VERSIONED__TRANSFERS.html#восстановление-ecc", null ],
+      [ "Возобновление", "md_docs_2VERSIONED__TRANSFERS.html#возобновление", null ],
+      [ "Замер на целевом NAS", "md_docs_2VERSIONED__TRANSFERS.html#замер-на-целевом-nas", null ]
+    ] ],
+    [ "Data Structures", "annotated.html", [
+      [ "Data Structures", "annotated.html", "annotated_dup" ],
+      [ "Data Structure Index", "classes.html", null ],
+      [ "Data Fields", "functions.html", [
+        [ "All", "functions.html", "functions_dup" ],
+        [ "Variables", "functions_vars.html", "functions_vars" ],
+        [ "Enumerator", "functions_eval.html", null ]
+      ] ]
+    ] ],
+    [ "Files", "files.html", [
+      [ "File List", "files.html", "files_dup" ],
+      [ "Globals", "globals.html", [
+        [ "All", "globals.html", "globals_dup" ],
+        [ "Functions", "globals_func.html", "globals_func" ],
+        [ "Variables", "globals_vars.html", null ],
+        [ "Typedefs", "globals_type.html", null ],
+        [ "Enumerations", "globals_enum.html", null ],
+        [ "Enumerator", "globals_eval.html", null ],
+        [ "Macros", "globals_defs.html", null ]
+      ] ]
+    ] ]
+  ] ]
+];
+
+var NAVTREEINDEX =
+[
+"annotated.html",
+"handshake_8c.html#a2d0398406bbdb7fb748aa78a7aecf8e5",
+"storage_8c.html",
+"structnasfs__version__header__t.html#a7cb9a30716d8251ecb8b5d833a288795"
+];
+
+const SYNCONMSG = 'click to disable panel synchronization';
+const SYNCOFFMSG = 'click to enable panel synchronization';
+const LISTOFALLMEMBERS = 'List of all members';
