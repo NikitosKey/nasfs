@@ -10,6 +10,11 @@ on:
 
 permissions:
   contents: read
+  packages: read
+
+defaults:
+  run:
+    shell: bash
 
 jobs:
   changes:
@@ -17,11 +22,17 @@ jobs:
     outputs:
       full: ${{ steps.classify.outputs.full }}
       publish: ${{ steps.classify.outputs.publish }}
+      image: ${{ steps.image.outputs.name }}
     steps:
       - uses: actions/checkout@v5
         with:
           fetch-depth: 0
           persist-credentials: false
+      - name: Resolve the CI image name
+        id: image
+        run: |
+          owner=$(printf '%s' "$GITHUB_REPOSITORY_OWNER" | LC_ALL=C tr '[:upper:]' '[:lower:]')
+          printf 'name=ghcr.io/%s/nasfs-ci:ubuntu-24.04\n' "$owner" >> "$GITHUB_OUTPUT"
       - name: Classify the change
         id: classify
         run: python3 .github/scripts/classify-changes.py
@@ -62,11 +73,13 @@ jobs:
     runs-on: ubuntu-24.04
     env:
       LD_LIBRARY_PATH: /usr/local/lib:/usr/local/lib64
+    container: &ci_container
+      image: ${{ needs.changes.outputs.image }}
+      credentials:
+        username: ${{ github.actor }}
+        password: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v5
-
-      - name: Install build and test dependencies
-        run: bash .github/scripts/install-ubuntu-deps.sh
 
       - name: Check C formatting
         run: |
@@ -99,11 +112,9 @@ jobs:
     runs-on: ubuntu-24.04
     env:
       LD_LIBRARY_PATH: /usr/local/lib:/usr/local/lib64
+    container: *ci_container
     steps:
       - uses: actions/checkout@v5
-
-      - name: Install build and test dependencies
-        run: bash .github/scripts/install-ubuntu-deps.sh
 
       - name: Configure
         run: |
@@ -136,11 +147,9 @@ jobs:
     runs-on: ubuntu-24.04
     env:
       LD_LIBRARY_PATH: /usr/local/lib:/usr/local/lib64
+    container: *ci_container
     steps:
       - uses: actions/checkout@v5
-
-      - name: Install build and test dependencies
-        run: bash .github/scripts/install-ubuntu-deps.sh
 
       - name: Configure
         run: >
@@ -175,11 +184,9 @@ jobs:
     runs-on: ubuntu-24.04
     env:
       LD_LIBRARY_PATH: /usr/local/lib:/usr/local/lib64
+    container: *ci_container
     steps:
       - uses: actions/checkout@v5
-
-      - name: Install build and test dependencies
-        run: bash .github/scripts/install-ubuntu-deps.sh
 
       - name: Configure sanitizer build
         run: >

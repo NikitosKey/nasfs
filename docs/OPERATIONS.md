@@ -263,6 +263,13 @@ Workflow `CI` проверяет HTML и внутренние ссылки пр�
 запуск выполняют все проверки. Итоговый статус называется `CI status`.
 [GitHub Actions](https://github.com/lovyagin/nasfs/actions/workflows/ci.yml).
 
+Lint, Autotools, CMake и ASan/UBSan используют готовый образ
+`ghcr.io/<владелец>/nasfs-ci:ubuntu-24.04`. Workflow `Build CI Image`
+собирает и публикует его при изменении Dockerfile, скрипта установки
+зависимостей или самого workflow в `main` или `develop`.
+В новом форке сначала дождись публикации образа. Если пакет уже существует,
+проверь, что репозиторию разрешено читать его через GitHub Actions.
+
 После успешного CI на push GitHub Pages обновляет версию соответствующей
 ветки или релизного тега. Документация `develop` доступна в `/dev/`, документация
 `main` — в `/main/`, а релиз `v1.2.3` — в `/versions/v1.2.3/`. Корень
