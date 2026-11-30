@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - main
+      - develop
     paths:
       - .github/docker/ci.Dockerfile
       - .github/scripts/install-ubuntu-deps.sh
