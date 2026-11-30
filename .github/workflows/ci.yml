@@ -2,7 +2,8 @@ name: CI
 
 on:
   push:
-    branches: [main, develop]
+    branches: ['**']
+    tags: ['**']
   pull_request:
     branches: [main, develop]
   workflow_dispatch:
@@ -40,7 +41,10 @@ jobs:
 
   lint:
     needs: changes
-    if: ${{ !cancelled() && needs.changes.outputs.full != 'false' }}
+    if: >-
+      !cancelled() &&
+      (github.event_name != 'push' || github.ref == 'refs/heads/develop') &&
+      needs.changes.outputs.full != 'false'
     runs-on: ubuntu-24.04
     env:
       LD_LIBRARY_PATH: /usr/local/lib:/usr/local/lib64
@@ -73,7 +77,10 @@ jobs:
 
   autotools:
     needs: changes
-    if: ${{ !cancelled() && needs.changes.outputs.full != 'false' }}
+    if: >-
+      !cancelled() &&
+      (github.event_name != 'push' || github.ref == 'refs/heads/develop') &&
+      needs.changes.outputs.full != 'false'
     runs-on: ubuntu-24.04
     env:
       LD_LIBRARY_PATH: /usr/local/lib:/usr/local/lib64
@@ -106,7 +113,10 @@ jobs:
 
   cmake:
     needs: changes
-    if: ${{ !cancelled() && needs.changes.outputs.full != 'false' }}
+    if: >-
+      !cancelled() &&
+      (github.event_name != 'push' || github.ref == 'refs/heads/develop') &&
+      needs.changes.outputs.full != 'false'
     runs-on: ubuntu-24.04
     env:
       LD_LIBRARY_PATH: /usr/local/lib:/usr/local/lib64
@@ -141,7 +151,10 @@ jobs:
 
   sanitizers:
     needs: changes
-    if: ${{ !cancelled() && needs.changes.outputs.full != 'false' }}
+    if: >-
+      !cancelled() &&
+      (github.event_name != 'push' || github.ref == 'refs/heads/develop') &&
+      needs.changes.outputs.full != 'false'
     runs-on: ubuntu-24.04
     env:
       LD_LIBRARY_PATH: /usr/local/lib:/usr/local/lib64

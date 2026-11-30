@@ -27,10 +27,11 @@ def requires_full_ci(event_name, event):
         base, head = pull["base"]["sha"], pull["head"]["sha"]
         separator = "..."
     elif event_name == "push":
-        if event["ref"] == "refs/heads/main":
-            return False
-        if event["ref"] != "refs/heads/develop":
+        ref = event["ref"]
+        if not ref.startswith(("refs/heads/", "refs/tags/")):
             raise ValueError("Unexpected push ref")
+        if ref != "refs/heads/develop" or event.get("deleted"):
+            return False
         base, head = event["before"], event["after"]
         separator = ".."
     else:
