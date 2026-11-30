@@ -32,6 +32,17 @@ cmake --build build
 ctest --test-dir build --output-on-failure
 ```
 
+For a source archive made with `make dist`, run these commands from the
+freshly extracted directory. Use OpenSSL 3 with either build.
+
+```sh
+./configure --disable-systemd
+make -j4
+make check
+export NASFS_SERVER_BIN=server/nasfs_server
+export NASFS_CLIENT_BIN=client/nasfs_client
+```
+
 **Set up a local server.** The [local setup guide](docs/OPERATIONS.md#локальная-настройка)
 walks through generating keys, pinning the server identity, and running a
 server on `127.0.0.1:5252`. The walkthrough uses `password` login with SPAKE2.
@@ -42,8 +53,8 @@ The [key login guide](docs/OPERATIONS.md#вход-по-ключу) covers `publi
 the walkthrough set, use these commands with a local file of your choice.
 
 ```sh
-build/nasfs_client put ./local.bin remote.bin
-build/nasfs_client get remote.bin ./download.bin
+"${NASFS_CLIENT_BIN:-build/nasfs_client}" put ./local.bin remote.bin
+"${NASFS_CLIENT_BIN:-build/nasfs_client}" get remote.bin ./download.bin
 cmp ./local.bin ./download.bin
 ```
 

@@ -7,7 +7,11 @@ SUBDIRS = common server client tests
 ACLOCAL_AMFLAGS = -I m4
 
 # Files to include in the distribution but not part of the build
-EXTRA_DIST = README.md tests/test_end_to_end.sh utils/nasfsctl.in systemd/nasfs.service.in server/config/nasfs.conf.in
+EXTRA_DIST = README.md CONTRIBUTING.md LICENSE CMakeLists.txt autogen.sh autoclean.sh \
+    docs/OPERATIONS.md docs/PROTOCOL.md docs/VERSIONED_TRANSFERS.md \
+    docs/Docs.cmake docs/Doxyfile.in docs/check-html.py docs/assets/nasfs-mark.svg \
+    utils/nasfsctl.in utils/nasfs_optimizer.c systemd/nasfs.service.in \
+    server/config/nasfs.conf.in
 
 edit_paths = sed \
 	-e 's|[@]NASFS_BINDIR[@]|$(bindir)|g' \

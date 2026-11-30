@@ -23,7 +23,7 @@ make
 make check
 ```
 
-Autotools собирает программы из `server/` и `client/` с общей архивной библиотекой из `common/`. Сборка определяет `HAVE_CONFIG_H`. `make check` регистрирует пять модульных и три интеграционных теста. Цели теста ECC, микробенчмарка и оптимизатора определены в CMake. Путь systemd unit настраивается `NASFS_SYSTEMD_UNIT_DIR` в CMake или `--with-systemdsystemunitdir` в Autotools.
+Autotools собирает программы из `server/` и `client/` с общей архивной библиотекой из `common/`. Сборка определяет `HAVE_CONFIG_H`. `make check` регистрирует пять модульных и три интеграционных теста. В архиве `make dist` уже есть `configure`. Начинай с `./configure --disable-systemd`, затем выполни `make` и `make check`. Цели теста ECC, микробенчмарка и оптимизатора определены в CMake. Путь systemd unit настраивается `NASFS_SYSTEMD_UNIT_DIR` в CMake или `--with-systemdsystemunitdir` в Autotools.
 
 Для установки используй `cmake --install build` или `make install`.
 Префикс по умолчанию — `/usr/local`. В нём `bin` содержит сервер, CLI
@@ -70,7 +70,15 @@ Autotools собирает программы из `server/` и `client/` с о�
 ## Локальная настройка
 
 Пример для одноразового окружения на loopback. Выполни из корня проекта
-после сборки в `build/`. Для реальной установки храни закрытые ключи и пароли
+после сборки. Для Autotools задай пути к бинарникам во всех терминалах,
+используемых в примере.
+
+```sh
+export NASFS_SERVER_BIN=server/nasfs_server
+export NASFS_CLIENT_BIN=client/nasfs_client
+```
+
+Для реальной установки храни закрытые ключи и пароли
 в приватном хранилище и передавай публичные ключи по доверенному каналу.
 
 ```sh
@@ -104,7 +112,7 @@ EOF
 
 ```sh
 (set -C; cat "$demo/server.pub" > "$HOME/.nasfs/server-127.0.0.1-5252.pub")
-build/nasfs_server "$demo/nasfs.conf"
+"${NASFS_SERVER_BIN:-build/nasfs_server}" "$demo/nasfs.conf"
 ```
 
 Во втором терминале из корня проекта настрой CLI и передай пробный файл.
@@ -118,8 +126,8 @@ export NASFS_ENCRYPTION_KEY=demo-file-password
 export NASFS_AUTHOR_SIGNING_SEED="$demo/author.seed"
 export NASFS_AUTHOR_PUBLIC_KEY="$demo/author.pub"
 printf 'NASFS sample\n' > "$demo/local.bin"
-build/nasfs_client put "$demo/local.bin" remote.bin
-build/nasfs_client get remote.bin "$demo/download.bin"
+"${NASFS_CLIENT_BIN:-build/nasfs_client}" put "$demo/local.bin" remote.bin
+"${NASFS_CLIENT_BIN:-build/nasfs_client}" get remote.bin "$demo/download.bin"
 cmp "$demo/local.bin" "$demo/download.bin"
 ```
 
@@ -133,7 +141,7 @@ cmp "$demo/local.bin" "$demo/download.bin"
 Для `publickey` или `password+key` создай пару ключей логина на клиенте.
 
 ```sh
-build/nasfs_client keygen "$demo/login.key" "$demo/login.pub" ML-DSA-65
+"${NASFS_CLIENT_BIN:-build/nasfs_client}" keygen "$demo/login.key" "$demo/login.pub" ML-DSA-65
 export NASFS_IDENTITY_FILE="$demo/login.key"
 ```
 
