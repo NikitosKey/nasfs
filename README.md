@@ -12,8 +12,16 @@ exercises encrypted uploads and downloads. Filesystem mounting is planned.
 
 ## Why NASFS?
 
-Cryptography on a low-powered NAS can limit transfer speed. NASFS moves file
-encryption and decryption to the client, with the goal of outperforming SSHFS.
+On a NAS with a slow or heavily loaded CPU, SSH encryption can limit transfer
+speed, especially when SSH negotiates AES and the NAS lacks hardware AES
+acceleration. SSHFS makes the NAS decrypt incoming traffic and encrypt outgoing
+traffic even when the file contents are already encrypted.
+
+NASFS encrypts and decrypts file contents on the client. The NAS receives,
+stores, and serves the ciphertext, while NASFS protects control messages
+separately. The goal is higher throughput than SSHFS when the NAS CPU is the
+bottleneck.
+
 The [target NAS benchmark](docs/VERSIONED_TRANSFERS.md#замер-на-целевом-nas)
 uses OpenSSH SFTP as its transfer baseline and measures throughput and NAS CPU
 time per GiB.
