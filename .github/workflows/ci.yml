@@ -1,0 +1,234 @@
+name: CI
+
+on:
+  push:
+    branches: ['**']
+    tags: ['**']
+  pull_request:
+    branches: [main, develop]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  changes:
+    runs-on: ubuntu-24.04
+    outputs:
+      full: ${{ steps.classify.outputs.full }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Classify the change
+        id: classify
+        run: python3 .github/scripts/classify-changes.py
+
+  docs:
+    name: Documentation
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Install Doxygen 1.18.0
+        run: bash .github/scripts/install-doxygen.sh
+      - name: Build and check HTML
+        run: |
+          cmake -S . -B build-docs -DNASFS_DOCS_ONLY=ON
+          cmake --build build-docs --target docs
+      - name: Save verified documentation for Pages
+        if: >-
+          github.event_name == 'push' && !github.event.deleted &&
+          (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop')
+        uses: actions/upload-artifact@v4
+        with:
+          name: verified-documentation
+          path: build-docs/docs/html
+          if-no-files-found: error
+
+  lint:
+    needs: changes
+    if: >-
+      !cancelled() &&
+      (github.event_name != 'push' || github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop') &&
+      needs.changes.outputs.full != 'false'
+    runs-on: ubuntu-24.04
+    env:
+      LD_LIBRARY_PATH: /usr/local/lib:/usr/local/lib64
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install build and test dependencies
+        run: bash .github/scripts/install-ubuntu-deps.sh
+
+      - name: Check C formatting
+        run: |
+          git -c safe.directory='*' ls-files '*.c' '*.h' ':!vendor/blake3/**' | xargs clang-format --dry-run --Werror
+
+      - name: Configure clang-tidy database
+        run: >
+          cmake -S . -B build-lint
+          -G Ninja
+          -DCMAKE_BUILD_TYPE=Release
+          -DNASFS_INSTALL_SYSTEMD=OFF
+
+      - name: Run clang-tidy
+        run: |
+          git -c safe.directory='*' ls-files '*.c' ':!vendor/blake3/**' | xargs clang-tidy -p build-lint --quiet --warnings-as-errors='*'
+
+      - name: Shellcheck scripts
+        run: |
+          shellcheck autogen.sh
+          shellcheck autoclean.sh
+          shellcheck -x tests/test_end_to_end.sh tests/test_file_encryption.sh tests/test_lifecycle.sh tests/test_systemd.sh
+
+  autotools:
+    needs: changes
+    if: >-
+      !cancelled() &&
+      (github.event_name != 'push' || github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop') &&
+      needs.changes.outputs.full != 'false'
+    runs-on: ubuntu-24.04
+    env:
+      LD_LIBRARY_PATH: /usr/local/lib:/usr/local/lib64
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install build and test dependencies
+        run: bash .github/scripts/install-ubuntu-deps.sh
+
+      - name: Configure
+        run: |
+          autoreconf -fi
+          ./configure --disable-systemd
+
+      - name: Build
+        run: make -j"$(nproc)"
+
+      - name: Test
+        run: make check
+
+      - name: Install to staging
+        run: |
+          make install DESTDIR="$PWD/install-root"
+          test -f "$PWD/install-root/usr/local/bin/nasfs_server"
+          test -f "$PWD/install-root/usr/local/bin/nasfs_client"
+          test -f "$PWD/install-root/usr/local/bin/nasfsctl"
+          test -f "$PWD/install-root/usr/local/etc/nasfs/nasfs.conf"
+          test -d "$PWD/install-root/usr/local/share/nasfs/storage"
+          test ! -e "$PWD/install-root/usr/local/lib/systemd/system/nasfs.service"
+
+  cmake:
+    needs: changes
+    if: >-
+      !cancelled() &&
+      (github.event_name != 'push' || github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop') &&
+      needs.changes.outputs.full != 'false'
+    runs-on: ubuntu-24.04
+    env:
+      LD_LIBRARY_PATH: /usr/local/lib:/usr/local/lib64
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install build and test dependencies
+        run: bash .github/scripts/install-ubuntu-deps.sh
+
+      - name: Configure
+        run: >
+          cmake -S . -B build
+          -G Ninja
+          -DCMAKE_BUILD_TYPE=Release
+          -DNASFS_INSTALL_SYSTEMD=ON
+
+      - name: Build
+        run: cmake --build build
+
+      - name: Test
+        run: ctest --test-dir build --output-on-failure
+
+      - name: Install to staging
+        run: |
+          cmake --install build --prefix "$PWD/install-root"
+          test -f "$PWD/install-root/bin/nasfs_server"
+          test -f "$PWD/install-root/bin/nasfs_client"
+          test -f "$PWD/install-root/bin/nasfsctl"
+          test -f "$PWD/install-root/etc/nasfs/nasfs.conf"
+          test -d "$PWD/install-root/share/nasfs/storage"
+          test -f "$PWD/install-root/lib/systemd/system/nasfs.service"
+
+  sanitizers:
+    needs: changes
+    if: >-
+      !cancelled() &&
+      (github.event_name != 'push' || github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop') &&
+      needs.changes.outputs.full != 'false'
+    runs-on: ubuntu-24.04
+    env:
+      LD_LIBRARY_PATH: /usr/local/lib:/usr/local/lib64
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install build and test dependencies
+        run: bash .github/scripts/install-ubuntu-deps.sh
+
+      - name: Configure sanitizer build
+        run: >
+          cmake -S . -B build-sanitize
+          -G Ninja
+          -DCMAKE_BUILD_TYPE=Debug
+          -DNASFS_INSTALL_SYSTEMD=OFF
+          -DNASFS_ENABLE_SANITIZERS=ON
+
+      - name: Build sanitizer targets
+        run: cmake --build build-sanitize
+
+      - name: Run sanitizer tests
+        env:
+          ASAN_OPTIONS: detect_leaks=1:check_initialization_order=1:strict_init_order=1
+          UBSAN_OPTIONS: print_stacktrace=1
+        run: ctest --test-dir build-sanitize --output-on-failure
+
+  status:
+    name: CI status
+    if: always()
+    needs: [changes, docs, lint, autotools, cmake, sanitizers]
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Require the expected job outcomes
+        env:
+          CLASSIFICATION: ${{ needs.changes.result }}
+          FULL_CI: ${{ needs.changes.outputs.full }}
+          DOCUMENTATION: ${{ needs.docs.result }}
+          LINT: ${{ needs.lint.result }}
+          AUTOTOOLS: ${{ needs.autotools.result }}
+          CMAKE: ${{ needs.cmake.result }}
+          SANITIZERS: ${{ needs.sanitizers.result }}
+        run: |
+          if [[ "$CLASSIFICATION" != success || "$DOCUMENTATION" != success ]]; then
+            echo "Classification: $CLASSIFICATION. Documentation: $DOCUMENTATION."
+            exit 1
+          fi
+          case "$FULL_CI" in
+            true) expected=success ;;
+            false) expected=skipped ;;
+            *) echo "Missing or invalid classification."; exit 1 ;;
+          esac
+          if [[ "$LINT" != "$expected" || "$AUTOTOOLS" != "$expected" ||
+                "$CMAKE" != "$expected" || "$SANITIZERS" != "$expected" ]]; then
+            echo "Expected $expected. lint=$LINT autotools=$AUTOTOOLS cmake=$CMAKE sanitizers=$SANITIZERS."
+            exit 1
+          fi
+
+  pages:
+    name: Documentation Pages
+    needs: status
+    if: >-
+      github.event_name == 'push' && !github.event.deleted &&
+      (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop')
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml
