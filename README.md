@@ -10,7 +10,8 @@ NASFS is a network storage prototype. Your client holds the file keys and
 encrypts data before sending it. The NAS verifies, stores, and serves the
 ciphertext. Uploads create immutable versions with signed manifests. Downloads
 can target a specific version or byte range, and interrupted transfers can
-resume from checkpoints.
+resume from checkpoints. The control channel defaults to XChaCha20-Poly1305
+and also supports AES-256-GCM. [Control channel profiles](docs/PROTOCOL.md#защита-управляющих-кадров).
 
 ## Why NASFS?
 

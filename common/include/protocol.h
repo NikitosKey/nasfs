@@ -34,8 +34,8 @@ typedef enum {
   NASFS_CMD_PQC_PUBLIC_KEY =
       0x02, /**< S->C: Server responds with its public key. */
   NASFS_CMD_PQC_CIPHERTEXT =
-      0x03, /**< C->S: Client sends the encapsulated shared secret. */
-  NASFS_CMD_READY = 0x06, /**< S->C: Send the server stream header. */
+      0x03, /**< C->S: Client sends KEM ciphertext and the profile header. */
+  NASFS_CMD_READY = 0x06, /**< S->C: Send the profile header and Finished. */
 
   /* Control Commands (Payload will be encrypted) */
   NASFS_CMD_AUTH = 0x10,     /**< C->S: Authenticate with credentials. */

@@ -14,7 +14,7 @@ cmake --build build
 ctest --test-dir build --output-on-failure
 ```
 
-Обе сборки используют C11 и `_POSIX_C_SOURCE=200809L`. Для экспорта базы команд CMake можно добавить `-DCMAKE_EXPORT_COMPILE_COMMANDS=ON`. `ENABLE_DEBUG=ON` задаёт отладочные флаги. `NASFS_ENABLE_SANITIZERS=ON` включает ASan/UBSan с Clang или GCC. CMake создаёт `nasfs_common`, `nasfs_server` и `nasfs_client`. Он также собирает шесть модульных тестов, `benchmark` и `nasfs_optimizer`. Установка копирует сервер, клиент, скрипт управления, конфиг и при соответствующем флаге systemd unit. Каталоги логов, PID и хранилища создаются при установке.
+Обе сборки используют C11 и `_POSIX_C_SOURCE=200809L`. Для экспорта базы команд CMake можно добавить `-DCMAKE_EXPORT_COMPILE_COMMANDS=ON`. `ENABLE_DEBUG=ON` задаёт отладочные флаги. `NASFS_ENABLE_SANITIZERS=ON` включает ASan/UBSan с Clang или GCC. CMake создаёт `nasfs_common`, `nasfs_server` и `nasfs_client`. Он также собирает семь модульных тестов, `benchmark` и `nasfs_optimizer`. Установка копирует сервер, клиент, скрипт управления, конфиг и при соответствующем флаге systemd unit. Каталоги логов, PID и хранилища создаются при установке.
 
 ```sh
 ./autogen.sh
@@ -23,7 +23,7 @@ make
 make check
 ```
 
-Autotools собирает программы из `server/` и `client/` с общей архивной библиотекой из `common/`. Сборка определяет `HAVE_CONFIG_H`. `make check` регистрирует пять модульных и три интеграционных теста. В архиве `make dist` уже есть `configure`. Начинай с `./configure --disable-systemd`, затем выполни `make` и `make check`. Цели теста ECC, микробенчмарка и оптимизатора определены в CMake. Путь systemd unit настраивается `NASFS_SYSTEMD_UNIT_DIR` в CMake или `--with-systemdsystemunitdir` в Autotools.
+Autotools собирает программы из `server/` и `client/` с общей архивной библиотекой из `common/`. Сборка определяет `HAVE_CONFIG_H`. `make check` регистрирует шесть модульных и четыре интеграционных теста. В архиве `make dist` уже есть `configure`. Начинай с `./configure --disable-systemd`, затем выполни `make` и `make check`. Цели теста ECC, микробенчмарка и оптимизатора определены в CMake. Путь systemd unit настраивается `NASFS_SYSTEMD_UNIT_DIR` в CMake или `--with-systemdsystemunitdir` в Autotools.
 
 Для установки используй `cmake --install build` или `make install`.
 Префикс по умолчанию — `/usr/local`. В нём `bin` содержит сервер, CLI
@@ -52,7 +52,7 @@ Autotools собирает программы из `server/` и `client/` с о�
 | `PidFile` | `/var/run/nasfs-server.pid` | Под `localstatedir/run/nasfs` |
 | `StorageDir` | `.` | Под `datadir/nasfs/storage`, корень данных |
 | `KexAlgorithms` | `ML-KEM-512,Kyber512,ML-KEM-768,Kyber768` | Такой же список, ограничения для выбора профиля |
-| `CipherAlgorithms` | `xchacha20poly1305` | Такой же список, управляющее шифрование |
+| `CipherAlgorithms` | `xchacha20poly1305,aes256gcm` | Такой же список, разрешённые профили управляющего канала |
 | `AuthMethods` | `password,publickey,password+key` | `publickey`, включённые способы допуска |
 | `AuthPassword` | Отсутствует | Закомментирован. Для `password` и `password+key` нужен непустой пароль |
 | `AuthorizedKeysFile` | `/usr/local/etc/nasfs/authorized_keys` | `sysconfdir/nasfs/authorized_keys` |
@@ -66,6 +66,21 @@ Autotools собирает программы из `server/` и `client/` с о�
 [Встроенные настройки](../server/src/config/config.c), `server/config/nasfs.conf.in`, [логирование](../server/src/logging/log.c).
 
 `AuthMethods` принимает список из `password`, `publickey` и `password+key` через запятую. Чтобы допускать только с двумя факторами, укажи `AuthMethods password+key`, задай непустой `AuthPassword` и добавь публичный ключ входа в `AuthorizedKeysFile`. На клиенте задай `NASFS_AUTH_METHOD=password+key`, `NASFS_AUTH_PASSWORD` и `NASFS_IDENTITY_FILE`. [Порядок обмена](PROTOCOL.md#auth-и-состояние-сервера).
+
+## Профиль управляющего канала
+
+Сервер задаёт разрешённые профили в `CipherAlgorithms`. Клиент предлагает
+их в порядке предпочтения через `NASFS_CIPHER_ALGORITHMS`. По умолчанию
+список на обеих сторонах — `xchacha20poly1305,aes256gcm`. Побеждает первое
+предложение клиента, поддерживаемое реализацией и разрешённое на сервере.
+Если общего профиля нет, клиент получает `No compatible KEX/cipher suite`.
+
+Для проверки AES-256-GCM оставь `aes256gcm` в разрешённом серверном списке
+и запусти клиент с `NASFS_CIPHER_ALGORITHMS=aes256gcm`. Сверь выбранный
+профиль в журнале. Настройка `NASFS_FILE_CIPHER` отдельно выбирает шифр
+содержимого нового файла. При исчерпании лимита GCM требуется новое
+соединение. Для незавершённой возобновляемой передачи используй прежний
+журнал. [Формат записи и лимиты](PROTOCOL.md#защита-управляющих-кадров).
 
 ## Локальная настройка
 
@@ -230,7 +245,7 @@ Ed25519-файлы содержат ровно 32 сырых байта. `nasfs_
 | Переменная | Значение по умолчанию и влияние |
 | --- | --- |
 | `NASFS_SERVER_IP`, `NASFS_SERVER_PORT` | `127.0.0.1`, `5252`. Определяют TCP endpoint и имя pin |
-| `NASFS_KEX_ALGORITHMS`, `NASFS_CIPHER_ALGORITHMS` | Списки предложения handshake. По умолчанию четыре KEM-профиля и `xchacha20poly1305` |
+| `NASFS_KEX_ALGORITHMS`, `NASFS_CIPHER_ALGORITHMS` | Списки предложения handshake. По умолчанию четыре KEM-профиля и порядок `xchacha20poly1305,aes256gcm` |
 | `NASFS_AUTH_METHOD`, `NASFS_AUTH_USER` | `password`, `user`. Для поставляемого конфига укажи `publickey`. В парольных методах имя занимает от 1 до 255 байт |
 | `NASFS_AUTH_SIG_ALGORITHM` | `ML-DSA-65`, алгоритм подписи логина |
 | `NASFS_FILE_CIPHER` | `xsalsa20poly1305`. Допустимы также `xchacha20poly1305` и `aes256gcm`. GET берёт алгоритм из метаданных |
@@ -249,6 +264,7 @@ Ed25519-файлы содержат ровно 32 сырых байта. `nasfs_
 | `unit_handshake`, `unit_auth`, `unit_pake` | Кодеки, выбор профиля, аутентификация и получение общего PAKE-ключа |
 | `unit_encryption`, `unit_config`, `unit_ecc` | Криптография, фрейминг и манифест, директивы сервера, восстановление XOR |
 | `integration_e2e` | PUT/GET с побайтовой проверкой, методы входа, совпадения имён и пакетные операции |
+| `unit_control_channel`, `integration_aes_control` | Защита кадров, согласование профилей, вход и передачи через AES-256-GCM |
 | `integration_encryption` | Ключи и соли, варианты шифра и хеша, локальная и серверная публикация, восстановление |
 | `integration_lifecycle` | Запуск, сигналы, PID, daemon readiness и локальная проверка скрипта управления |
 | `tests/test_systemd.sh` | Отдельный запуск с Linux user manager и установленным префиксом. Есть перенос данных и рестарт |
@@ -284,7 +300,7 @@ git ls-files '*.c' '*.h' ':!vendor/blake3/**' | xargs clang-format --dry-run --W
 cmake -S . -B build-lint -G Ninja -DCMAKE_BUILD_TYPE=Release -DNASFS_INSTALL_SYSTEMD=OFF
 git ls-files '*.c' ':!vendor/blake3/**' | xargs clang-tidy -p build-lint --quiet --warnings-as-errors='*'
 shellcheck autogen.sh autoclean.sh
-shellcheck -x tests/test_end_to_end.sh tests/test_file_encryption.sh tests/test_lifecycle.sh tests/test_systemd.sh
+shellcheck -x tests/test_end_to_end.sh tests/test_control_profiles.sh tests/test_file_encryption.sh tests/test_lifecycle.sh tests/test_systemd.sh
 
 cmake -S . -B build-sanitize -G Ninja -DCMAKE_BUILD_TYPE=Debug \
   -DNASFS_INSTALL_SYSTEMD=OFF -DNASFS_ENABLE_SANITIZERS=ON
