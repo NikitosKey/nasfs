@@ -1,3 +1,4 @@
+<!-- HTML header for doxygen 1.18.0-->
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
 <head>
@@ -23,6 +24,7 @@ const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark'
 mermaid.initialize({ startOnLoad: true, theme: theme });
 </script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="version-switcher.css" rel="stylesheet" type="text/css"/>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -32,6 +34,7 @@ mermaid.initialize({ startOnLoad: true, theme: theme });
  <tr id="projectrow">
   <td id="projectalign">
    <div id="projectname">NASFS<span id="projectnumber">&#160;0.1.0</span>
+    <!-- NASFS_VERSION_SWITCHER -->
    </div>
   </td>
  </tr>
@@ -341,8 +344,8 @@ sequenceDiagram
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">tests/benchmark_e2e.sh</span>, <span class="tt">tests/benchmark_blocksize.sh</span>, <span class="tt">tests/benchmark_iops.sh</span>  </td><td class="markdownTableBodyNone">Передачи целиком, влияние размера блока и серий мелких файлов. SFTP зависит от доступной доверенной SSH-сессии  </td></tr>
 </table>
-<p>Workflow <span class="tt">CI</span> проверяет HTML и внутренние ссылки при push в ветку или тег и на PR в <span class="tt"><a class="el" href="client_2src_2main_8c.html#a3c04138a5bfe5d72780bb7e82a18e627">main</a></span> или <span class="tt">develop</span>. Эти PR и push в <span class="tt"><a class="el" href="client_2src_2main_8c.html#a3c04138a5bfe5d72780bb7e82a18e627">main</a></span> или <span class="tt">develop</span> дополнительно запускают lint, Autotools, CMake и ASan/UBSan при изменениях кода, сборки или CI. Итоговый статус называется <span class="tt">CI status</span>. Ручной запуск <span class="tt">CI</span> выполняет все проверки. <a href="https://github.com/lovyagin/nasfs/actions/workflows/ci.yml">GitHub Actions</a>.</p>
-<p>После успешного CI на push GitHub Pages обновляет версию соответствующей ветки. Документация <span class="tt">develop</span> доступна в <span class="tt">/dev/</span>, а документация <span class="tt"><a class="el" href="client_2src_2main_8c.html#a3c04138a5bfe5d72780bb7e82a18e627">main</a></span> — в <span class="tt">/main/</span>. Корень сайта перечисляет опубликованные версии. Служебная ветка <span class="tt">pages-snapshots</span> хранит HTML последнего успешного деплоя. Если сборка или деплой одной ветки завершается ошибкой, сайт сохраняет её прежнюю версию, а другая ветка может обновляться. В настройках Pages выбери GitHub Actions как источник. Если окружение <span class="tt">github-pages</span> ограничивает ветки для деплоя, разреши <span class="tt"><a class="el" href="client_2src_2main_8c.html#a3c04138a5bfe5d72780bb7e82a18e627">main</a></span> и <span class="tt">develop</span>.</p>
+<p>Workflow <span class="tt">CI</span> проверяет HTML и внутренние ссылки при push в ветку или тег и на PR в <span class="tt"><a class="el" href="client_2src_2main_8c.html#a3c04138a5bfe5d72780bb7e82a18e627">main</a></span> или <span class="tt">develop</span>. Эти PR и push в <span class="tt"><a class="el" href="client_2src_2main_8c.html#a3c04138a5bfe5d72780bb7e82a18e627">main</a></span> или <span class="tt">develop</span> дополнительно запускают lint, Autotools, CMake и ASan/UBSan при изменениях кода, сборки или CI. Push релизного тега <span class="tt">vMAJOR.MINOR.PATCH</span> и ручной запуск выполняют все проверки. Итоговый статус называется <span class="tt">CI status</span>. <a href="https://github.com/lovyagin/nasfs/actions/workflows/ci.yml">GitHub Actions</a>.</p>
+<p>После успешного CI на push GitHub Pages обновляет версию соответствующей ветки или релизного тега. Документация <span class="tt">develop</span> доступна в <span class="tt">/dev/</span>, документация <span class="tt"><a class="el" href="client_2src_2main_8c.html#a3c04138a5bfe5d72780bb7e82a18e627">main</a></span> — в <span class="tt">/main/</span>, а релиз <span class="tt">v1.2.3</span> — в <span class="tt">/versions/v1.2.3/</span>. Корень открывает <span class="tt">/main/</span>, если она опубликована, или <span class="tt">/dev/</span>. В шапке каждой страницы можно переключить версию. Если нужной страницы нет, ссылка открывает главную выбранной версии. Служебная ветка <span class="tt">pages-snapshots</span> хранит HTML последнего успешного деплоя каждой версии. Если сборка или деплой одной ветки завершается ошибкой, сайт сохраняет её прежнюю версию, а другая ветка может обновляться. В настройках Pages выбери GitHub Actions как источник. Если окружение <span class="tt">github-pages</span> использует выбранные ветки и теги, разреши ветки <span class="tt"><a class="el" href="client_2src_2main_8c.html#a3c04138a5bfe5d72780bb7e82a18e627">main</a></span> и <span class="tt">develop</span> и добавь правило типа Tag с шаблоном <span class="tt">v*</span>. Workflow публикует теги с тремя числовыми компонентами без суффиксов. Коммит тега должен содержать этот workflow.</p>
 <p>При чтении замеров учитывай настройки бенчмарка. Таймер end-to-end NASFS включает запуск CLI, Argon2id, соединение, аутентификацию и перенос. Скрипт проверяет данные GET. Команды для локального запуска приведены ниже.</p>
 <h1 class="doxsection"><a class="anchor" id="локальные-проверки"></a>
 Локальные проверки</h1>
