@@ -1,4 +1,4 @@
-check_PROGRAMS = test_handshake test_config test_auth test_encryption test_pake
+check_PROGRAMS = test_handshake test_control_channel test_config test_auth test_encryption test_pake
 TESTS = $(check_PROGRAMS) test_end_to_end.sh test_file_encryption.sh test_lifecycle.sh
 TESTS_ENVIRONMENT = \
 	NASFS_SERVER_BIN="$(top_builddir)/server/nasfs_server" \
@@ -11,6 +11,9 @@ AM_CPPFLAGS = $(UV_CFLAGS) $(OQS_CFLAGS) $(SODIUM_CFLAGS) -I$(top_srcdir)/common
 
 test_handshake_SOURCES = test_handshake.c
 test_handshake_LDADD = $(top_builddir)/common/libnasfs_common.a $(SODIUM_LIBS) $(OQS_LIBS) $(OPENSSL_LIBS)
+
+test_control_channel_SOURCES = test_control_channel.c
+test_control_channel_LDADD = $(top_builddir)/common/libnasfs_common.a $(SODIUM_LIBS)
 
 test_config_SOURCES = \
 	test_config.c \

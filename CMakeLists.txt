@@ -80,6 +80,7 @@ add_library(nasfs_common STATIC
   common/src/version.c
   common/src/handshake.c
   common/src/auth.c
+  common/src/control_channel.c
   common/src/ecc.c
   common/src/crypto_engine.c
   common/src/pake.c
@@ -145,6 +146,10 @@ target_include_directories(test_handshake PRIVATE common/include)
 target_compile_options(test_handshake PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_handshake PRIVATE nasfs_common)
 
+add_executable(test_control_channel tests/test_control_channel.c)
+target_compile_options(test_control_channel PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_control_channel PRIVATE nasfs_common)
+
 add_executable(test_config tests/test_config.c server/src/config/config.c)
 target_include_directories(test_config PRIVATE server/include common/include)
 target_compile_options(test_config PRIVATE -Wall -Wextra -Wpedantic)
@@ -184,6 +189,7 @@ target_link_libraries(nasfs_optimizer PRIVATE
     ${UV_LIBRARIES} ${SODIUM_LIBRARIES} ${OPENSSL_LIBRARIES})
 
 add_test(NAME unit_handshake COMMAND test_handshake)
+add_test(NAME unit_control_channel COMMAND test_control_channel)
 add_test(NAME unit_config COMMAND test_config)
 add_test(NAME unit_auth COMMAND test_auth)
 add_test(NAME unit_encryption COMMAND test_encryption)

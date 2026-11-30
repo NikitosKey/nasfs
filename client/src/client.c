@@ -37,6 +37,7 @@
 #endif
 
 #include "auth.h"
+#include "control_channel.h"
 #include "crypto_engine.h"
 #include "defaults.h"
 #include "handshake.h"
@@ -152,8 +153,8 @@ typedef struct {
   uv_signal_t terminate_watcher;
   uv_timer_t idle_timer;
   uint64_t last_activity;
-  crypto_secretstream_xchacha20poly1305_state send_crypto_state;
-  crypto_secretstream_xchacha20poly1305_state recv_crypto_state;
+  nasfs_control_t send_control;
+  nasfs_control_t recv_control;
 
   /* PAKE ephemeral state — valid only during pake handshake */
   enum {
@@ -1930,19 +1931,10 @@ static void send_command(uv_stream_t* stream, nasfs_cmd_type_t cmd,
   uint8_t* encrypted_payload = NULL;
 
   if (encrypt && client->is_secure) {
-    payload_to_pack_len =
-        payload_len + crypto_secretstream_xchacha20poly1305_ABYTES;
-    encrypted_payload = malloc(payload_to_pack_len);
-    if (!encrypted_payload) goto fail;
-
-    uint8_t command = (uint8_t)cmd;
-    if (crypto_secretstream_xchacha20poly1305_push(
-            &client->send_crypto_state, encrypted_payload, NULL, payload,
-            payload_len, &command, sizeof(command),
-            crypto_secretstream_xchacha20poly1305_TAG_MESSAGE) != 0) {
-      free(encrypted_payload);
+    if (nasfs_control_seal(&client->send_control, (uint8_t)cmd, payload,
+                           payload_len, &encrypted_payload,
+                           &payload_to_pack_len) != 0)
       goto fail;
-    }
     payload_to_pack = encrypted_payload;
   }
 
@@ -2227,8 +2219,7 @@ static void on_read(uv_stream_t* stream, ssize_t nread, const uv_buf_t* buf) {
             kem = OQS_KEM_new(client->negotiated_kex_algorithm);
             if (kem && public_key_len == kem->length_public_key) {
               size_t payload_size =
-                  kem->length_ciphertext +
-                  crypto_secretstream_xchacha20poly1305_HEADERBYTES;
+                  kem->length_ciphertext + NASFS_CONTROL_HEADER_SIZE;
               uint8_t* payload = malloc(payload_size);
               client->shared_secret = sodium_malloc(kem->length_shared_secret);
               client->shared_secret_len = kem->length_shared_secret;
@@ -2240,9 +2231,9 @@ static void on_read(uv_stream_t* stream, ssize_t nread, const uv_buf_t* buf) {
                                       client->shared_secret_len,
                                       client->handshake_transcript,
                                       NASFS_KEY_CLIENT_CONTROL) == 0 &&
-                  crypto_secretstream_xchacha20poly1305_init_push(
-                      &client->send_crypto_state,
-                      payload + kem->length_ciphertext, key) == 0) {
+                  nasfs_control_init_send(&client->send_control,
+                                          payload + kem->length_ciphertext,
+                                          key) == 0) {
                 nasfs_handshake_hash(client->ciphertext_hash, payload,
                                      payload_size);
                 client_message(client, NASFS_CLIENT_INFO,
@@ -2269,8 +2260,7 @@ static void on_read(uv_stream_t* stream, ssize_t nread, const uv_buf_t* buf) {
             }
             free(public_key);
           } else if (frame.type == NASFS_CMD_READY) {
-            size_t header_len =
-                crypto_secretstream_xchacha20poly1305_HEADERBYTES;
+            size_t header_len = NASFS_CONTROL_HEADER_SIZE;
             uint8_t key[32], expected[32];
             int invalid =
                 !client->shared_secret ||
@@ -2285,8 +2275,8 @@ static void on_read(uv_stream_t* stream, ssize_t nread, const uv_buf_t* buf) {
                 nasfs_handshake_key(
                     key, client->shared_secret, client->shared_secret_len,
                     client->handshake_transcript, NASFS_KEY_SERVER_CONTROL) ||
-                crypto_secretstream_xchacha20poly1305_init_pull(
-                    &client->recv_crypto_state, frame.payload, key) ||
+                nasfs_control_init_receive(&client->recv_control, frame.payload,
+                                           key) ||
                 nasfs_handshake_key(client->auth_context, client->shared_secret,
                                     client->shared_secret_len,
                                     client->handshake_transcript,
@@ -2319,29 +2309,18 @@ static void on_read(uv_stream_t* stream, ssize_t nread, const uv_buf_t* buf) {
             close_connection((uv_handle_t*)stream);
           }
         } else {
-          unsigned long long decrypted_len;
           nasfs_frame_t plain_frame = frame;
           unsigned char* decrypted_payload = NULL;
 
           if (nasfs_control_command(frame.type)) {
-            decrypted_payload = malloc(frame.payload_len);
-            if (!decrypted_payload) {
-              close_connection((uv_handle_t*)stream);
-              return;
-            }
-            uint8_t command = (uint8_t)frame.type;
-            uint8_t tag;
-            if (crypto_secretstream_xchacha20poly1305_pull(
-                    &client->recv_crypto_state, decrypted_payload,
-                    &decrypted_len, &tag, frame.payload, frame.payload_len,
-                    &command, sizeof(command)) != 0 ||
-                tag != crypto_secretstream_xchacha20poly1305_TAG_MESSAGE) {
-              free(decrypted_payload);
+            if (nasfs_control_open(&client->recv_control, (uint8_t)frame.type,
+                                   frame.payload, frame.payload_len,
+                                   &decrypted_payload,
+                                   &plain_frame.payload_len) != 0) {
               close_connection((uv_handle_t*)stream);
               return;
             }
             plain_frame.payload = decrypted_payload;
-            plain_frame.payload_len = decrypted_len;
           }
 
           if (client->auth_state != AUTH_COMPLETE &&
@@ -2774,6 +2753,8 @@ cleanup:
   if (client->shared_secret) sodium_free(client->shared_secret);
   free(client->negotiated_kex_algorithm);
   free(client->negotiated_cipher_algorithm);
+  nasfs_control_clear(&client->send_control);
+  nasfs_control_clear(&client->recv_control);
   sodium_memzero(client, sizeof(*client));
   free(client);
   return return_code;

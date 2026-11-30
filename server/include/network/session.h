@@ -19,6 +19,7 @@
 #include <uv.h>
 
 #include "auth.h"
+#include "control_channel.h"
 #include "crypto_engine.h"
 #include "file_service.h"
 #include "pake.h"
@@ -64,10 +65,8 @@ struct client_session {
   char* cipher_algorithm;   /**< Negotiated control-channel cipher for this
                                session. */
   int is_secure;            /**< Flag indicating if the channel is encrypted. */
-  crypto_secretstream_xchacha20poly1305_state
-      send_crypto_state; /**< Server->client control channel state. */
-  crypto_secretstream_xchacha20poly1305_state
-      recv_crypto_state; /**< Client->server control channel state. */
+  nasfs_control_t send_control; /**< Server->client control channel state. */
+  nasfs_control_t recv_control; /**< Client->server control channel state. */
 
   nasfs_file_service_t files;
   int read_paused;   /**< Receive stopped at the pending filesystem limit. */

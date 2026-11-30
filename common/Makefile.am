@@ -2,6 +2,7 @@ noinst_LIBRARIES = libnasfs_common.a
 
 noinst_HEADERS = \
     include/auth.h \
+    include/control_channel.h \
     include/crypto_engine.h \
     include/ecc.h \
     include/defaults.h \
@@ -17,6 +18,7 @@ libnasfs_common_a_SOURCES = \
     src/version.c \
     src/handshake.c \
     src/auth.c \
+    src/control_channel.c \
     src/crypto_engine.c \
     src/ecc.c \
     src/pake.c \

@@ -356,6 +356,8 @@ static void session_free(client_session_t* session) {
   if (session->shared_secret) sodium_free(session->shared_secret);
   if (session->kex_algorithm) free(session->kex_algorithm);
   if (session->cipher_algorithm) free(session->cipher_algorithm);
+  nasfs_control_clear(&session->send_control);
+  nasfs_control_clear(&session->recv_control);
   free(session);
   live_sessions--;
   log_all(LOG_DEBUG, "Session resources deallocated.");
@@ -408,18 +410,11 @@ int session_send_frame(client_session_t* session, nasfs_cmd_type_t type,
   uint8_t* encrypted_payload = NULL;
 
   if (encrypt && session->is_secure) {
-    payload_to_pack_len =
-        payload_len + crypto_secretstream_xchacha20poly1305_ABYTES;
-    encrypted_payload = malloc(payload_to_pack_len);
-    if (!encrypted_payload) goto fail;
-
-    uint8_t command = (uint8_t)type;
-    if (crypto_secretstream_xchacha20poly1305_push(
-            &session->send_crypto_state, encrypted_payload, NULL, payload,
-            payload_len, &command, sizeof(command),
-            crypto_secretstream_xchacha20poly1305_TAG_MESSAGE) != 0) {
-      free(encrypted_payload);
-      rc = UV_EPROTO;
+    int control_rc = nasfs_control_seal(
+        &session->send_control, (uint8_t)type, payload, payload_len,
+        &encrypted_payload, &payload_to_pack_len);
+    if (control_rc != 0) {
+      rc = control_rc;
       goto fail;
     }
     payload_to_pack = encrypted_payload;
@@ -559,8 +554,7 @@ static void session_dispatch_frame(client_session_t* session,
           return;
         }
         if (frame->payload_len !=
-            session->kem->length_ciphertext +
-                crypto_secretstream_xchacha20poly1305_HEADERBYTES) {
+            session->kem->length_ciphertext + NASFS_CONTROL_HEADER_SIZE) {
           session_close((uv_handle_t*)&session->handle);
           return;
         }
@@ -578,7 +572,7 @@ static void session_dispatch_frame(client_session_t* session,
         {
           const uint8_t* client_header =
               frame->payload + session->kem->length_ciphertext;
-          uint8_t ready[crypto_secretstream_xchacha20poly1305_HEADERBYTES + 32];
+          uint8_t ready[NASFS_CONTROL_HEADER_SIZE + 32];
           uint8_t key[32], ciphertext_hash[32];
           nasfs_handshake_hash(ciphertext_hash, frame->payload,
                                frame->payload_len);
@@ -586,20 +580,18 @@ static void session_dispatch_frame(client_session_t* session,
               nasfs_handshake_key(
                   key, session->shared_secret, session->shared_secret_len,
                   session->handshake_transcript, NASFS_KEY_CLIENT_CONTROL) ||
-              crypto_secretstream_xchacha20poly1305_init_pull(
-                  &session->recv_crypto_state, client_header, key) ||
+              nasfs_control_init_receive(&session->recv_control, client_header,
+                                         key) ||
               nasfs_handshake_key(
                   key, session->shared_secret, session->shared_secret_len,
                   session->handshake_transcript, NASFS_KEY_SERVER_CONTROL) ||
-              crypto_secretstream_xchacha20poly1305_init_push(
-                  &session->send_crypto_state, ready, key) ||
+              nasfs_control_init_send(&session->send_control, ready, key) ||
               nasfs_handshake_key(
                   key, session->shared_secret, session->shared_secret_len,
                   session->handshake_transcript, NASFS_KEY_SERVER_FINISHED) ||
-              nasfs_handshake_finished(
-                  ready + crypto_secretstream_xchacha20poly1305_HEADERBYTES,
-                  key, ciphertext_hash, ready,
-                  crypto_secretstream_xchacha20poly1305_HEADERBYTES) ||
+              nasfs_handshake_finished(ready + NASFS_CONTROL_HEADER_SIZE, key,
+                                       ciphertext_hash, ready,
+                                       NASFS_CONTROL_HEADER_SIZE) ||
               nasfs_handshake_key(session->auth_context, session->shared_secret,
                                   session->shared_secret_len,
                                   session->handshake_transcript,
@@ -632,30 +624,18 @@ static void session_dispatch_frame(client_session_t* session,
   }
 
   /* Handle encrypted and unencrypted commands post-handshake */
-  unsigned long long decrypted_len;
   nasfs_frame_t plain_frame = *frame;
   unsigned char* decrypted_payload = NULL;
 
   if (nasfs_control_command(frame->type)) {
-    decrypted_payload = malloc(frame->payload_len);
-    if (!decrypted_payload) {
-      session_close((uv_handle_t*)&session->handle);
-      return;
-    }
-    uint8_t command = (uint8_t)frame->type;
-    uint8_t tag;
-    if (crypto_secretstream_xchacha20poly1305_pull(
-            &session->recv_crypto_state, decrypted_payload, &decrypted_len,
-            &tag, frame->payload, frame->payload_len, &command,
-            sizeof(command)) != 0 ||
-        tag != crypto_secretstream_xchacha20poly1305_TAG_MESSAGE) {
-      free(decrypted_payload);
+    if (nasfs_control_open(&session->recv_control, (uint8_t)frame->type,
+                           frame->payload, frame->payload_len,
+                           &decrypted_payload, &plain_frame.payload_len) != 0) {
       log_all(LOG_ERROR, "Corrupted encrypted frame received. Closing.");
       session_close((uv_handle_t*)&session->handle);
       return;
     }
     plain_frame.payload = decrypted_payload;
-    plain_frame.payload_len = decrypted_len;
   }
 
   switch (plain_frame.type) {
