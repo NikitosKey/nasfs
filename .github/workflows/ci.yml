@@ -38,6 +38,15 @@ jobs:
         run: |
           cmake -S . -B build-docs -DNASFS_DOCS_ONLY=ON
           cmake --build build-docs --target docs
+      - name: Save verified documentation for Pages
+        if: >-
+          github.event_name == 'push' && !github.event.deleted &&
+          (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop')
+        uses: actions/upload-artifact@v4
+        with:
+          name: verified-documentation
+          path: build-docs/docs/html
+          if-no-files-found: error
 
   lint:
     needs: changes
@@ -211,3 +220,15 @@ jobs:
             echo "Expected $expected. lint=$LINT autotools=$AUTOTOOLS cmake=$CMAKE sanitizers=$SANITIZERS."
             exit 1
           fi
+
+  pages:
+    name: Documentation Pages
+    needs: status
+    if: >-
+      github.event_name == 'push' && !github.event.deleted &&
+      (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop')
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml
