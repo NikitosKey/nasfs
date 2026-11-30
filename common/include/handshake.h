@@ -85,8 +85,9 @@ int nasfs_handshake_unpack_server_selection(const uint8_t* payload,
                                             uint8_t** public_key_out,
                                             size_t* public_key_len_out);
 
-/* Stable wire IDs of KEM + Ed25519 + BLAKE2b + secretstream profiles. */
+/* Stable wire IDs for the KEM choice in a signed selection. */
 uint8_t nasfs_handshake_profile(const char* kex);
+size_t nasfs_handshake_offer_priority(const char* list, const char* value);
 int nasfs_handshake_offer_contains(const char* list, const char* value);
 
 #define NASFS_HANDSHAKE_HASH 32

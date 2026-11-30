@@ -29,6 +29,7 @@
 #include <unistd.h>
 
 #include "auth.h"
+#include "control_channel.h"
 #include "defaults.h"
 #include "handshake.h"
 #include "nasfs_client.h"
@@ -316,8 +317,8 @@ int main(int argc, char** argv) {
       .port = NASFS_DEFAULT_PORT,
       .home = getenv("HOME"),
       .kex_algorithms = env_or("NASFS_KEX_ALGORITHMS", DEFAULT_KEX_ALGORITHMS),
-      .cipher_algorithms = env_or("NASFS_CIPHER_ALGORITHMS",
-                                  NASFS_CONTROL_CIPHER_XCHACHA20POLY1305),
+      .cipher_algorithms =
+          env_or("NASFS_CIPHER_ALGORITHMS", NASFS_CONTROL_CIPHER_DEFAULT),
       .auth_method = env_or("NASFS_AUTH_METHOD", NASFS_AUTH_METHOD_PASSWORD),
       .auth_user = env_or("NASFS_AUTH_USER", "user"),
       .auth_password = env_or("NASFS_AUTH_PASSWORD", NULL),

@@ -13,6 +13,7 @@ setup_integration
 export NASFS_AUTH_METHOD=password NASFS_AUTH_USER=version-test
 export NASFS_AUTH_PASSWORD=test-login NASFS_ENCRYPTION_KEY=test-file-secret
 export NASFS_KEX_ALGORITHMS=ML-KEM-512
+export NASFS_CIPHER_ALGORITHMS=${NASFS_TEST_CONTROL_CIPHER:-xchacha20poly1305}
 export NASFS_BLOCK_SIZE=4096
 
 config="$TEST_ROOT/server.conf"
@@ -26,7 +27,7 @@ DaemonMode No
 PidFile $TEST_ROOT/server.pid
 StorageDir $STORAGE_DIR
 KexAlgorithms ML-KEM-512
-CipherAlgorithms xchacha20poly1305
+CipherAlgorithms $NASFS_CIPHER_ALGORITHMS
 AuthMethods password
 AuthPassword test-login
 VersionRetentionSeconds 0

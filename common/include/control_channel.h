@@ -10,22 +10,48 @@
 #include <stdint.h>
 
 #define NASFS_CONTROL_KEY_SIZE 32
-#define NASFS_CONTROL_HEADER_SIZE 24
+#define NASFS_CONTROL_HEADER_MAX 24
+#define NASFS_CONTROL_CIPHER_DEFAULT "xchacha20poly1305,aes256gcm"
+#define NASFS_CONTROL_GCM_MAX_RECORDS (UINT64_C(1) << 24)
+#define NASFS_CONTROL_GCM_MAX_BYTES (UINT64_C(1) << 35)
+
+typedef enum {
+  NASFS_CONTROL_NONE = 0,
+  NASFS_CONTROL_XCHACHA20POLY1305,
+  NASFS_CONTROL_AES256GCM
+} nasfs_control_profile_t;
+
+nasfs_control_profile_t nasfs_control_profile(const char* name);
+nasfs_control_profile_t nasfs_control_select(const char* offered,
+                                             const char* allowed);
+const char* nasfs_control_name(nasfs_control_profile_t profile);
+size_t nasfs_control_header_size(nasfs_control_profile_t profile);
 
 /** One direction of a connection. Initialize to zero, keep on the session's
  * event loop, and clear at teardown. State owns its key material.
  */
 typedef struct {
-  crypto_secretstream_xchacha20poly1305_state stream;
+  union {
+    crypto_secretstream_xchacha20poly1305_state stream;
+    struct {
+      struct evp_cipher_ctx_st* ctx;
+      uint64_t sequence;
+      uint64_t bytes;
+    } gcm;
+  } cipher;
+  nasfs_control_profile_t profile;
   int direction;
 } nasfs_control_t;
 
 /** Initialize a sending direction and write its header. Return 0 on success. */
-int nasfs_control_init_send(nasfs_control_t* state, uint8_t header[],
+int nasfs_control_init_send(nasfs_control_t* state,
+                            nasfs_control_profile_t profile, uint8_t header[],
                             const uint8_t key[NASFS_CONTROL_KEY_SIZE]);
 
 /** Initialize a receiving direction from a validated-length peer header. */
-int nasfs_control_init_receive(nasfs_control_t* state, const uint8_t header[],
+int nasfs_control_init_receive(nasfs_control_t* state,
+                               nasfs_control_profile_t profile,
+                               const uint8_t header[],
                                const uint8_t key[NASFS_CONTROL_KEY_SIZE]);
 
 /**

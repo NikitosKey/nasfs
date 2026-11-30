@@ -153,6 +153,7 @@ typedef struct {
   uv_signal_t terminate_watcher;
   uv_timer_t idle_timer;
   uint64_t last_activity;
+  nasfs_control_profile_t control_profile;
   nasfs_control_t send_control;
   nasfs_control_t recv_control;
 
@@ -2200,6 +2201,8 @@ static void on_read(uv_stream_t* stream, ssize_t nread, const uv_buf_t* buf) {
               return;
             }
 
+            client->control_profile =
+                nasfs_control_profile(client->negotiated_cipher_algorithm);
             uint8_t profile =
                 nasfs_handshake_profile(client->negotiated_kex_algorithm);
             if (profile == 0 || profile != frame.payload[selection_len - 1] ||
@@ -2209,8 +2212,7 @@ static void on_read(uv_stream_t* stream, ssize_t nread, const uv_buf_t* buf) {
                 !nasfs_handshake_offer_contains(
                     client->options->cipher_algorithms,
                     client->negotiated_cipher_algorithm) ||
-                strcmp(client->negotiated_cipher_algorithm,
-                       NASFS_CONTROL_CIPHER_XCHACHA20POLY1305) != 0) {
+                client->control_profile == NASFS_CONTROL_NONE) {
               free(public_key);
               close_connection((uv_handle_t*)stream);
               return;
@@ -2219,7 +2221,8 @@ static void on_read(uv_stream_t* stream, ssize_t nread, const uv_buf_t* buf) {
             kem = OQS_KEM_new(client->negotiated_kex_algorithm);
             if (kem && public_key_len == kem->length_public_key) {
               size_t payload_size =
-                  kem->length_ciphertext + NASFS_CONTROL_HEADER_SIZE;
+                  kem->length_ciphertext +
+                  nasfs_control_header_size(client->control_profile);
               uint8_t* payload = malloc(payload_size);
               client->shared_secret = sodium_malloc(kem->length_shared_secret);
               client->shared_secret_len = kem->length_shared_secret;
@@ -2231,19 +2234,15 @@ static void on_read(uv_stream_t* stream, ssize_t nread, const uv_buf_t* buf) {
                                       client->shared_secret_len,
                                       client->handshake_transcript,
                                       NASFS_KEY_CLIENT_CONTROL) == 0 &&
-                  nasfs_control_init_send(&client->send_control,
-                                          payload + kem->length_ciphertext,
-                                          key) == 0) {
+                  nasfs_control_init_send(
+                      &client->send_control, client->control_profile,
+                      payload + kem->length_ciphertext, key) == 0) {
                 nasfs_handshake_hash(client->ciphertext_hash, payload,
                                      payload_size);
                 client_message(client, NASFS_CLIENT_INFO,
                                "Negotiated KEX %s with control cipher %s.\n",
                                client->negotiated_kex_algorithm,
                                client->negotiated_cipher_algorithm);
-                client_message(
-                    client, NASFS_CLIENT_INFO,
-                    "Received public key. Sending ciphertext and stream "
-                    "header.\n");
                 send_command(stream, NASFS_CMD_PQC_CIPHERTEXT, payload,
                              payload_size, 0);
               } else {
@@ -2260,7 +2259,8 @@ static void on_read(uv_stream_t* stream, ssize_t nread, const uv_buf_t* buf) {
             }
             free(public_key);
           } else if (frame.type == NASFS_CMD_READY) {
-            size_t header_len = NASFS_CONTROL_HEADER_SIZE;
+            size_t header_len =
+                nasfs_control_header_size(client->control_profile);
             uint8_t key[32], expected[32];
             int invalid =
                 !client->shared_secret ||
@@ -2275,8 +2275,9 @@ static void on_read(uv_stream_t* stream, ssize_t nread, const uv_buf_t* buf) {
                 nasfs_handshake_key(
                     key, client->shared_secret, client->shared_secret_len,
                     client->handshake_transcript, NASFS_KEY_SERVER_CONTROL) ||
-                nasfs_control_init_receive(&client->recv_control, frame.payload,
-                                           key) ||
+                nasfs_control_init_receive(&client->recv_control,
+                                           client->control_profile,
+                                           frame.payload, key) ||
                 nasfs_handshake_key(client->auth_context, client->shared_secret,
                                     client->shared_secret_len,
                                     client->handshake_transcript,

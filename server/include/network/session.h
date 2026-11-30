@@ -62,9 +62,8 @@ struct client_session {
       shared_secret; /**< The derived shared secret for symmetric crypto. */
   size_t shared_secret_len; /**< Length of @p shared_secret. */
   char* kex_algorithm;      /**< Negotiated KEX algorithm for this session. */
-  char* cipher_algorithm;   /**< Negotiated control-channel cipher for this
-                               session. */
-  int is_secure;            /**< Flag indicating if the channel is encrypted. */
+  nasfs_control_profile_t control_profile; /**< Signed control profile. */
+  int is_secure; /**< Flag indicating if the channel is encrypted. */
   nasfs_control_t send_control; /**< Server->client control channel state. */
   nasfs_control_t recv_control; /**< Client->server control channel state. */
 

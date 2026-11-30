@@ -24,6 +24,12 @@ TEST_DIR="$TEST_ROOT"
 CLIENT_KEY="$TEST_DIR/client_mldsa.key"
 CLIENT_KEY_44="$TEST_DIR/client_mldsa44.key"
 AUTHORIZED_KEYS="$TEST_DIR/authorized_keys"
+CONTROL_CIPHER=${NASFS_TEST_CONTROL_CIPHER:-xchacha20poly1305}
+case "$CONTROL_CIPHER" in
+    xchacha20poly1305) alternate_cipher=aes256gcm ;;
+    aes256gcm) alternate_cipher=xchacha20poly1305 ;;
+    *) exit 1 ;;
+esac
 
 hash_file() {
     if command -v sha256sum >/dev/null 2>&1; then
@@ -43,7 +49,7 @@ run_client() {
     shift 6
 
     env NASFS_KEX_ALGORITHMS="$kex_list" \
-        NASFS_CIPHER_ALGORITHMS="xchacha20poly1305" \
+        NASFS_CIPHER_ALGORITHMS="$CONTROL_CIPHER" \
         NASFS_AUTH_METHOD="$auth_method" \
         NASFS_AUTH_USER="e2e" \
         NASFS_AUTH_PASSWORD="$auth_password" \
@@ -140,7 +146,7 @@ DaemonMode No
 PidFile $LOG_DIR/server.pid
 StorageDir $STORAGE_DIR
 KexAlgorithms ML-KEM-512,Kyber512,ML-KEM-768,Kyber768
-CipherAlgorithms xchacha20poly1305
+CipherAlgorithms xchacha20poly1305,aes256gcm
 AuthMethods password,publickey,password+key
 AuthPassword e2e-password
 AuthorizedKeysFile $AUTHORIZED_KEYS
@@ -205,6 +211,18 @@ if ! run_client "$LOG_DIR/client_get.log" "ML-KEM-512" "publickey" "" \
 fi
 
 verify_download_hash "$INPUT_HASH" "$TEST_OUTPUT"
+
+# Fetch the same version through another control channel.
+CONTROL_CIPHER="$alternate_cipher" run_client "$LOG_DIR/client_cross_profile.log" \
+    "ML-KEM-512" "publickey" "" "$CLIENT_KEY" "ML-DSA-65" \
+    get "$REMOTE_NAME" "$TEST_DIR/test_file_cross_profile.bin"
+verify_download_hash "$INPUT_HASH" "$TEST_DIR/test_file_cross_profile.bin"
+grep -Fq "control cipher $alternate_cipher." "$LOG_DIR/client_cross_profile.log"
+
+# The client preference order wins when the server allows both.
+CONTROL_CIPHER="$CONTROL_CIPHER,$alternate_cipher" run_client "$LOG_DIR/client_preference.log" \
+    "ML-KEM-512" "publickey" "" "$CLIENT_KEY" "ML-DSA-65" resolve "$REMOTE_NAME"
+grep -Fq "control cipher $CONTROL_CIPHER." "$LOG_DIR/client_preference.log"
 printf "${GREEN}%s${NC}\n" "      GET successful. Integrity verified."
 
 printf "${YELLOW}%s${NC}\n" "      Testing auth/KEX matrix..."
@@ -265,7 +283,7 @@ try_kex_download "Kyber512" no
 try_kex_download "ML-KEM-768"
 try_kex_download "Kyber768" no
 
-if ! grep -Eq "Negotiated KEX: (ML-KEM-512|Kyber512|ML-KEM-768|Kyber768); control cipher: xchacha20poly1305" "$LOG_DIR/server.log"; then
+if ! grep -Eq "Negotiated KEX: (ML-KEM-512|Kyber512|ML-KEM-768|Kyber768); control cipher: $CONTROL_CIPHER" "$LOG_DIR/server.log"; then
     printf "${RED}%s${NC}\n" "FAIL: Negotiated suite was not logged as expected."
     cat "$LOG_DIR/server.log"
     exit 1
@@ -462,6 +480,13 @@ for disabled_method in password password+key; do
         get "$REMOTE_NAME" "$combined_output"
 done
 test ! -e "$combined_output"
+
+# Restrict the server to the other profile and require a readable refusal.
+stop_integration_server
+printf 'CipherAlgorithms %s\n' "$alternate_cipher" >> "$TEST_DIR/test_server.conf"
+start_integration_server "$TEST_DIR/test_server.conf"
+expect_client_failure "$LOG_DIR/client_cipher_mismatch.log" "No compatible KEX/cipher suite" \
+    "ML-KEM-512" "password" "e2e-password" "" "ML-DSA-65" resolve "$REMOTE_NAME"
 
 printf "${YELLOW}%s${NC}\n" "=============================================="
 printf "${GREEN}%s${NC}\n" "    SUCCESS: All tests passed!               "

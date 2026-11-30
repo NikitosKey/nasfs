@@ -322,25 +322,6 @@ static char* select_kex_algorithm(const char* client_kex_list,
   return NULL;
 }
 
-/**
- * @brief Selects the first mutually supported control-channel cipher.
- *
- * @param client_cipher_list Client-supplied cipher preference list.
- * @param server_cipher_list Server-configured cipher allow-list.
- * @return Newly allocated selected cipher identifier, or NULL if none match.
- */
-static char* select_cipher_algorithm(const char* client_cipher_list,
-                                     const char* server_cipher_list) {
-  if (nasfs_handshake_offer_contains(client_cipher_list,
-                                     NASFS_CONTROL_CIPHER_XCHACHA20POLY1305) &&
-      nasfs_handshake_offer_contains(server_cipher_list,
-                                     NASFS_CONTROL_CIPHER_XCHACHA20POLY1305)) {
-    return strdup(NASFS_CONTROL_CIPHER_XCHACHA20POLY1305);
-  }
-
-  return NULL;
-}
-
 /* --- Core Session Lifecycle --- */
 
 static void session_free(client_session_t* session) {
@@ -355,7 +336,6 @@ static void session_free(client_session_t* session) {
   sodium_memzero(session->auth_context, sizeof(session->auth_context));
   if (session->shared_secret) sodium_free(session->shared_secret);
   if (session->kex_algorithm) free(session->kex_algorithm);
-  if (session->cipher_algorithm) free(session->cipher_algorithm);
   nasfs_control_clear(&session->send_control);
   nasfs_control_clear(&session->recv_control);
   free(session);
@@ -476,12 +456,13 @@ static void session_dispatch_frame(client_session_t* session,
 
           session->kex_algorithm = select_kex_algorithm(
               client_kex_list, global_config.kex_algorithms);
-          session->cipher_algorithm = select_cipher_algorithm(
+          session->control_profile = nasfs_control_select(
               client_cipher_list, global_config.cipher_algorithms);
           free(client_kex_list);
           free(client_cipher_list);
 
-          if (!session->kex_algorithm || !session->cipher_algorithm) {
+          const char* cipher = nasfs_control_name(session->control_profile);
+          if (!session->kex_algorithm || !cipher) {
             log_all(LOG_WARNING,
                     "Handshake failed: no compatible algorithm suite.");
             session_send_frame(session, NASFS_CMD_ERROR,
@@ -508,7 +489,7 @@ static void session_dispatch_frame(client_session_t* session,
           }
 
           selection_payload = nasfs_handshake_pack_server_selection(
-              session->kex_algorithm, session->cipher_algorithm, pk,
+              session->kex_algorithm, cipher, pk,
               session->kem->length_public_key, &selection_payload_len);
           free(pk);
           if (!selection_payload) {
@@ -544,7 +525,7 @@ static void session_dispatch_frame(client_session_t* session,
                              selection_payload, selection_payload_len, 0);
           free(selection_payload);
           log_all(LOG_INFO, "Negotiated KEX: %s; control cipher: %s",
-                  session->kex_algorithm, session->cipher_algorithm);
+                  session->kex_algorithm, cipher);
         }
         return;
 
@@ -553,8 +534,9 @@ static void session_dispatch_frame(client_session_t* session,
           session_close((uv_handle_t*)&session->handle);
           return;
         }
+        size_t header_len = nasfs_control_header_size(session->control_profile);
         if (frame->payload_len !=
-            session->kem->length_ciphertext + NASFS_CONTROL_HEADER_SIZE) {
+            session->kem->length_ciphertext + header_len) {
           session_close((uv_handle_t*)&session->handle);
           return;
         }
@@ -572,7 +554,7 @@ static void session_dispatch_frame(client_session_t* session,
         {
           const uint8_t* client_header =
               frame->payload + session->kem->length_ciphertext;
-          uint8_t ready[NASFS_CONTROL_HEADER_SIZE + 32];
+          uint8_t ready[NASFS_CONTROL_HEADER_MAX + 32];
           uint8_t key[32], ciphertext_hash[32];
           nasfs_handshake_hash(ciphertext_hash, frame->payload,
                                frame->payload_len);
@@ -580,18 +562,19 @@ static void session_dispatch_frame(client_session_t* session,
               nasfs_handshake_key(
                   key, session->shared_secret, session->shared_secret_len,
                   session->handshake_transcript, NASFS_KEY_CLIENT_CONTROL) ||
-              nasfs_control_init_receive(&session->recv_control, client_header,
-                                         key) ||
+              nasfs_control_init_receive(&session->recv_control,
+                                         session->control_profile,
+                                         client_header, key) ||
               nasfs_handshake_key(
                   key, session->shared_secret, session->shared_secret_len,
                   session->handshake_transcript, NASFS_KEY_SERVER_CONTROL) ||
-              nasfs_control_init_send(&session->send_control, ready, key) ||
+              nasfs_control_init_send(&session->send_control,
+                                      session->control_profile, ready, key) ||
               nasfs_handshake_key(
                   key, session->shared_secret, session->shared_secret_len,
                   session->handshake_transcript, NASFS_KEY_SERVER_FINISHED) ||
-              nasfs_handshake_finished(ready + NASFS_CONTROL_HEADER_SIZE, key,
-                                       ciphertext_hash, ready,
-                                       NASFS_CONTROL_HEADER_SIZE) ||
+              nasfs_handshake_finished(ready + header_len, key, ciphertext_hash,
+                                       ready, header_len) ||
               nasfs_handshake_key(session->auth_context, session->shared_secret,
                                   session->shared_secret_len,
                                   session->handshake_transcript,
@@ -613,7 +596,8 @@ static void session_dispatch_frame(client_session_t* session,
           session->kem = NULL;
           free(session->kem_secret_key);
           session->kem_secret_key = NULL;
-          session_send_frame(session, NASFS_CMD_READY, ready, sizeof(ready), 0);
+          session_send_frame(session, NASFS_CMD_READY, ready, header_len + 32,
+                             0);
         }
         return;
 

@@ -325,51 +325,28 @@ int nasfs_handshake_read_key(const char* path, uint8_t out[32], int secret) {
   return result;
 }
 
-/**
- * @brief Checks whether a comma-separated list contains a given token.
- *
- * @param csv_list Comma-separated list to search.
- * @param candidate Candidate token to match.
- * @return 1 if the token exists in the list, otherwise 0.
- */
-int nasfs_handshake_offer_contains(const char* csv_list,
-                                   const char* candidate) {
-  const char* cursor;
-  size_t candidate_len;
+/** Return the position of a token in the preference list, or SIZE_MAX. */
+size_t nasfs_handshake_offer_priority(const char* list, const char* value) {
+  if (!list || !value || !*value) return SIZE_MAX;
+  size_t value_size = strlen(value);
 
-  if (!csv_list || !candidate) {
-    return 0;
+  for (const char* token = list; *token;) {
+    const char* next = strchr(token, ',');
+    const char* end = next ? next : token + strlen(token);
+    const char* start = token;
+    while (start < end && isspace((unsigned char)*start)) start++;
+    while (end > start && isspace((unsigned char)end[-1])) end--;
+    if ((size_t)(end - start) == value_size &&
+        memcmp(start, value, value_size) == 0)
+      return (size_t)(start - list);
+    if (!next) break;
+    token = next + 1;
   }
+  return SIZE_MAX;
+}
 
-  candidate_len = strlen(candidate);
-  cursor = csv_list;
-
-  while (*cursor != '\0') {
-    const char* start = cursor;
-    const char* end;
-
-    while (*start != '\0' && isspace((unsigned char)*start)) {
-      start++;
-    }
-
-    end = start;
-    while (*end != '\0' && *end != ',') {
-      end++;
-    }
-
-    while (end > start && isspace((unsigned char)end[-1])) {
-      end--;
-    }
-
-    if ((size_t)(end - start) == candidate_len &&
-        strncmp(start, candidate, candidate_len) == 0) {
-      return 1;
-    }
-
-    cursor = (*end == ',') ? end + 1 : end;
-  }
-
-  return 0;
+int nasfs_handshake_offer_contains(const char* list, const char* value) {
+  return nasfs_handshake_offer_priority(list, value) != SIZE_MAX;
 }
 
 uint8_t nasfs_handshake_profile(const char* kex) {

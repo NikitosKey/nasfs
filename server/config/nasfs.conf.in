@@ -21,7 +21,7 @@ StorageDir "@NASFS_DATADIR@/nasfs/storage" # Directory for serving files
 
 # Secure channel negotiation
 KexAlgorithms ML-KEM-512,Kyber512,ML-KEM-768,Kyber768
-CipherAlgorithms xchacha20poly1305
+CipherAlgorithms xchacha20poly1305,aes256gcm
 
 # Authentication
 AuthMethods publickey

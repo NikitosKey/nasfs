@@ -82,7 +82,7 @@ jobs:
         run: |
           shellcheck autogen.sh
           shellcheck autoclean.sh
-          shellcheck -x tests/test_end_to_end.sh tests/test_file_encryption.sh tests/test_lifecycle.sh tests/test_systemd.sh
+          shellcheck -x tests/test_end_to_end.sh tests/test_control_profiles.sh tests/test_file_encryption.sh tests/test_lifecycle.sh tests/test_systemd.sh
 
   autotools:
     needs: changes
