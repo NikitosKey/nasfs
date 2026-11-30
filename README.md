@@ -1,16 +1,14 @@
 # NASFS
 
-<div align="center"><img src="docs/assets/nasfs-mark.svg" width="96" height="96" alt="NASFS logo"><br><strong>Encrypted, versioned file transfers for low-powered NAS devices</strong></div>
+<div align="center"><img src="docs/assets/nasfs-mark.svg" width="96" height="96" alt="NASFS logo"><br><strong>Client-side encryption and file versioning for low-powered NAS devices</strong></div>
 
 <div align="center"><a href="https://github.com/lovyagin/nasfs/actions/workflows/ci.yml"><img src="https://github.com/lovyagin/nasfs/actions/workflows/ci.yml/badge.svg" alt="GitHub Actions CI status"></a></div>
 
-[Quick start](#quick-start) · [Documentation](#documentation)
+[Try it locally](#quick-start) · [Documentation](#documentation)
 
-NASFS is a network storage prototype. Your client holds the file keys and
-encrypts data before sending it. The NAS verifies, stores, and serves the
-ciphertext. Uploads create immutable versions with signed manifests. Downloads
-can target a specific version or byte range, and interrupted transfers can
-resume from checkpoints.
+NASFS is a network filesystem under active development for low-powered NAS
+devices. The current build is for development and testing. An experimental CLI
+exercises encrypted uploads and downloads. Filesystem mounting is planned.
 
 ## Why NASFS?
 
@@ -21,6 +19,8 @@ uses OpenSSH SFTP as its transfer baseline and measures throughput and NAS CPU
 time per GiB.
 
 ## Quick start
+
+Use this walkthrough to build NASFS and test a file transfer on your machine.
 
 **Build.** From the repository root, use a C11 toolchain, CMake, Ninja,
 pkg-config, and development packages for libuv, liboqs, libsodium, OpenSSL, and
