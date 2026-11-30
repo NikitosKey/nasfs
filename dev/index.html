@@ -123,7 +123,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('index.html',''
 <p>NASFS is a network filesystem under active development for low-powered NAS devices. The current build is for development and testing. An experimental CLI exercises encrypted uploads and downloads. Filesystem mounting is planned.</p>
 <h1 class="doxsection"><a class="anchor" id="why-nasfs"></a>
 Why NASFS?</h1>
-<p>Cryptography on a low-powered NAS can limit transfer speed. NASFS moves file encryption and decryption to the client, with the goal of outperforming SSHFS. The <a class="el" href="md_docs_2VERSIONED__TRANSFERS.html#замер-на-целевом-nas" title="Замер на целевом NAS">target NAS benchmark</a> uses OpenSSH SFTP as its transfer baseline and measures throughput and NAS CPU time per GiB.</p>
+<p>On a NAS with a slow or heavily loaded CPU, SSH encryption can limit transfer speed, especially when SSH negotiates AES and the NAS lacks hardware AES acceleration. SSHFS makes the NAS decrypt incoming traffic and encrypt outgoing traffic even when the file contents are already encrypted.</p>
+<p>NASFS encrypts and decrypts file contents on the client. The NAS receives, stores, and serves the ciphertext, while NASFS protects control messages separately. The goal is higher throughput than SSHFS when the NAS CPU is the bottleneck.</p>
+<p>The <a class="el" href="md_docs_2VERSIONED__TRANSFERS.html#замер-на-целевом-nas" title="Замер на целевом NAS">target NAS benchmark</a> uses OpenSSH SFTP as its transfer baseline and measures throughput and NAS CPU time per GiB.</p>
 <h1 class="doxsection"><a class="anchor" id="quick-start"></a>
 Quick start</h1>
 <p>Use this walkthrough to build NASFS and test a file transfer on your machine.</p>
