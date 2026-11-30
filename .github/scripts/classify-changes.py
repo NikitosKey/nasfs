@@ -6,6 +6,8 @@ import re
 import subprocess
 from pathlib import PurePosixPath
 
+from pages_refs import snapshot_path
+
 
 def documentation_path(path):
     if path in {"README.md", "CONTRIBUTING.md"}:
@@ -16,6 +18,14 @@ def documentation_path(path):
     return path.suffix == ".md" or (
         path.parts[:2] == ("docs", "assets")
         and path.suffix in {".svg", ".png", ".jpg", ".jpeg", ".webp"}
+    )
+
+
+def publishes_docs(event_name, event):
+    return (
+        event_name == "push"
+        and not event.get("deleted")
+        and snapshot_path(event["ref"]) is not None
     )
 
 
@@ -30,8 +40,10 @@ def requires_full_ci(event_name, event):
         ref = event["ref"]
         if not ref.startswith(("refs/heads/", "refs/tags/")):
             raise ValueError("Unexpected push ref")
-        if ref not in {"refs/heads/main", "refs/heads/develop"} or event.get("deleted"):
+        if not publishes_docs(event_name, event):
             return False
+        if ref.startswith("refs/tags/"):
+            return True
         base, head = event["before"], event["after"]
         separator = ".."
     else:
@@ -54,10 +66,12 @@ def requires_full_ci(event_name, event):
 def main():
     with open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8") as source:
         event = json.load(source)
-    full = requires_full_ci(os.environ["GITHUB_EVENT_NAME"], event)
+    event_name = os.environ["GITHUB_EVENT_NAME"]
+    full = requires_full_ci(event_name, event)
     print(f"Full CI: {str(full).lower()}")
     with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
         print(f"full={str(full).lower()}", file=output)
+        print(f"publish={str(publishes_docs(event_name, event)).lower()}", file=output)
 
 
 if __name__ == "__main__":

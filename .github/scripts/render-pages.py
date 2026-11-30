@@ -8,22 +8,23 @@ import sys
 from pathlib import Path
 from urllib.parse import quote
 
+from pages_refs import BRANCH_VERSIONS, RELEASE_TAG
+
 
 MARKER = "<!-- NASFS_VERSION_SWITCHER -->"
 PROJECT_NAME = re.compile(r'(<div id="projectname">[^<]*(?:<span[^>]*>[^<]*</span>)?)')
 STYLE = "version-switcher.css"
-RELEASE = re.compile(r"v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)")
 
 
 def versions(root):
     available = [
         (label, root / folder)
-        for label, folder in (("main", "main"), ("develop", "dev"))
+        for label, folder in BRANCH_VERSIONS.items()
         if (root / folder / "index.html").is_file()
     ]
     releases = []
     for folder in (root / "versions").glob("*/"):
-        match = RELEASE.fullmatch(folder.name)
+        match = RELEASE_TAG.fullmatch(folder.name)
         if match and (folder / "index.html").is_file():
             releases.append((tuple(map(int, match.groups())), folder))
     available.extend((folder.name, folder) for _, folder in sorted(releases, reverse=True))

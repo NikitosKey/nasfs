@@ -21,9 +21,14 @@ jobs:
       - name: Check whether the verified commit is still current
         id: current
         run: |
-          remote_ref=$(git ls-remote origin "$GITHUB_REF")
-          expected=$(printf '%s\t%s' "$GITHUB_SHA" "$GITHUB_REF")
-          if [[ "$remote_ref" == "$expected" ]]; then
+          revision=$(git rev-parse --verify 'HEAD^{commit}')
+          remote_ref=$(git ls-remote origin "$GITHUB_REF" "$GITHUB_REF^{}")
+          remote_revision=$(awk -v ref="$GITHUB_REF" '
+            $2 == ref { direct = $1 }
+            $2 == ref "^{}" { peeled = $1 }
+            END { print (peeled == "" ? direct : peeled) }
+          ' <<< "$remote_ref")
+          if [[ "$revision" == "$remote_revision" ]]; then
             echo 'publish=true' >> "$GITHUB_OUTPUT"
           fi
       - name: Download verified documentation
