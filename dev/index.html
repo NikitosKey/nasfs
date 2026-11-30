@@ -119,13 +119,14 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('index.html',''
 <div class="contents">
 <div class="textblock"><p><a class="anchor" id="md_README"></a></p>
 <div align="center"><img src="docs/assets/nasfs-mark.svg" alt="NASFS logo" width="96" height="96" style="pointer-events: none;" class="inline"/><br  />
-<b>Encrypted, versioned file transfers for low-powered NAS devices</b></div><div align="center"><a href="https://github.com/lovyagin/nasfs/actions/workflows/ci.yml"><img src="https://github.com/lovyagin/nasfs/actions/workflows/ci.yml/badge.svg" alt="GitHub Actions CI status" style="pointer-events: none;" class="inline"/></a></div><p><a class="el" href="#quick-start" title="Quick start">Quick start</a> · <a class="el" href="#documentation" title="Documentation">Documentation</a></p>
-<p>NASFS is a network storage prototype. Your client holds the file keys and encrypts data before sending it. The NAS verifies, stores, and serves the ciphertext. Uploads create immutable versions with signed manifests. Downloads can target a specific version or byte range, and interrupted transfers can resume from checkpoints.</p>
+<b>Client-side encryption and file versioning for low-powered NAS devices</b></div><div align="center"><a href="https://github.com/lovyagin/nasfs/actions/workflows/ci.yml"><img src="https://github.com/lovyagin/nasfs/actions/workflows/ci.yml/badge.svg" alt="GitHub Actions CI status" style="pointer-events: none;" class="inline"/></a></div><p><a class="el" href="#quick-start" title="Quick start">Try it locally</a> · <a class="el" href="#documentation" title="Documentation">Documentation</a></p>
+<p>NASFS is a network filesystem under active development for low-powered NAS devices. The current build is for development and testing. An experimental CLI exercises encrypted uploads and downloads. Filesystem mounting is planned.</p>
 <h1 class="doxsection"><a class="anchor" id="why-nasfs"></a>
 Why NASFS?</h1>
 <p>Cryptography on a low-powered NAS can limit transfer speed. NASFS moves file encryption and decryption to the client, with the goal of outperforming SSHFS. The <a class="el" href="md_docs_2VERSIONED__TRANSFERS.html#замер-на-целевом-nas" title="Замер на целевом NAS">target NAS benchmark</a> uses OpenSSH SFTP as its transfer baseline and measures throughput and NAS CPU time per GiB.</p>
 <h1 class="doxsection"><a class="anchor" id="quick-start"></a>
 Quick start</h1>
+<p>Use this walkthrough to build NASFS and test a file transfer on your machine.</p>
 <p><b>Build.</b> From the repository root, use a C11 toolchain, CMake, Ninja, pkg-config, and development packages for libuv, liboqs, libsodium, OpenSSL, and SQLite 3.38 or later.</p>
 <div class="fragment"><div class="line">cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DNASFS_INSTALL_SYSTEMD=OFF</div>
 <div class="line">cmake --build build</div>
