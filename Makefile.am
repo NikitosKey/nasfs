@@ -9,7 +9,8 @@ ACLOCAL_AMFLAGS = -I m4
 # Files to include in the distribution but not part of the build
 EXTRA_DIST = README.md CONTRIBUTING.md LICENSE CMakeLists.txt autogen.sh autoclean.sh \
     docs/OPERATIONS.md docs/PROTOCOL.md docs/VERSIONED_TRANSFERS.md \
-    docs/Docs.cmake docs/Doxyfile.in docs/check-html.py docs/assets/nasfs-mark.svg \
+    docs/Docs.cmake docs/Doxyfile.in docs/DoxygenHeader.html docs/version-switcher.css \
+    docs/check-html.py docs/assets/nasfs-mark.svg \
     utils/nasfsctl.in utils/nasfs_optimizer.c systemd/nasfs.service.in \
     server/config/nasfs.conf.in
 

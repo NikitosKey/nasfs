@@ -40,6 +40,8 @@ jobs:
           mkdir "$RUNNER_TEMP/nasfs-pages"
           git -C "$RUNNER_TEMP/nasfs-snapshots" archive HEAD |
             tar -x -C "$RUNNER_TEMP/nasfs-pages"
+          python3 .github/scripts/render-pages.py "$RUNNER_TEMP/nasfs-pages"
+          python3 docs/check-html.py "$RUNNER_TEMP/nasfs-pages"
       - name: Upload Pages artifact
         if: steps.current.outputs.publish == 'true'
         uses: actions/upload-pages-artifact@v4

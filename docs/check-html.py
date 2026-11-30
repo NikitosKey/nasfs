@@ -36,6 +36,8 @@ def check_site(root):
                 continue
             path = unquote(url.path)
             target = (source.parent / path).resolve() if path else source
+            if path.endswith("/") and target.is_dir():
+                target /= "index.html"
             if root not in target.parents or not target.is_file():
                 errors.append(f"{source.relative_to(root)}: missing local target {link}")
             elif target in pages and url.fragment:

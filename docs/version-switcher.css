@@ -1,0 +1,51 @@
+.nasfs-version {
+    display: inline-block;
+    position: relative;
+    vertical-align: middle;
+    margin-inline-start: .55rem;
+    margin-block: .2rem;
+    padding: .25rem .55rem;
+    border: 1px solid var(--title-separator-color, #97a1b4);
+    border-radius: .35rem;
+    background: var(--page-background-color, Canvas);
+    color: var(--page-foreground-color, CanvasText);
+    font: 500 .875rem/1.35 system-ui, sans-serif;
+}
+
+.nasfs-version summary {
+    cursor: pointer;
+}
+
+.nasfs-version nav {
+    position: absolute;
+    z-index: 1000;
+    inset-inline-start: 0;
+    inset-block-start: calc(100% + .25rem);
+    min-width: 100%;
+    max-width: 55vw;
+    max-height: 50vh;
+    overflow: auto;
+    padding: .25rem;
+    border: 1px solid var(--title-separator-color, #97a1b4);
+    border-radius: .35rem;
+    background: inherit;
+}
+
+.nasfs-version ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.nasfs-version a {
+    display: block;
+    padding: .35rem .55rem;
+    color: var(--page-link-color, LinkText);
+    overflow-wrap: anywhere;
+}
+
+.nasfs-version a:hover,
+.nasfs-version :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -2px;
+}

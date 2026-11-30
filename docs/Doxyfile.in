@@ -13,6 +13,8 @@ OPTIMIZE_OUTPUT_FOR_C  = YES
 EXTRACT_ALL            = YES
 SOURCE_BROWSER         = YES
 GENERATE_HTML          = YES
+HTML_HEADER            = "@docs_source@/docs/DoxygenHeader.html"
+HTML_EXTRA_STYLESHEET  = "@docs_source@/docs/version-switcher.css"
 # Doxygen 1.18.0 produces invalid alphabetical links in dynamic menus.
 HTML_DYNAMIC_MENUS     = NO
 GENERATE_LATEX         = NO
