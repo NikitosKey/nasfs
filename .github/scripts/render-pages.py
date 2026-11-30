@@ -12,7 +12,9 @@ from pages_refs import BRANCH_VERSIONS, RELEASE_TAG
 
 
 MARKER = "<!-- NASFS_VERSION_SWITCHER -->"
-PROJECT_NAME = re.compile(r'(<div id="projectname">[^<]*(?:<span[^>]*>[^<]*</span>)?)')
+PROJECT_NAME = re.compile(
+    r'(?P<title><div id="projectname">[^<]*)(?:<span id="projectnumber">[^<]*</span>)?'
+)
 STYLE = "version-switcher.css"
 
 
@@ -69,10 +71,11 @@ def render(root, stylesheet):
 
             menu = version_menu(current, page, page.relative_to(folder), available)
             if MARKER in body:
+                # Earlier snapshots can contain both the marker and a project number.
+                body = PROJECT_NAME.sub(r"\g<title>", body, count=1)
                 body = body.replace(MARKER, menu, 1)
             else:
-                # Previously published Doxygen snapshots lack the marker.
-                body = PROJECT_NAME.sub(lambda match: match[0] + menu, body, count=1)
+                body = PROJECT_NAME.sub(lambda match: match["title"] + menu, body, count=1)
             style_url = relative_url(folder / STYLE, page)
             if f'href="{style_url}"' not in body:
                 body = body.replace(
