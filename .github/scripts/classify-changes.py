@@ -30,7 +30,7 @@ def requires_full_ci(event_name, event):
         ref = event["ref"]
         if not ref.startswith(("refs/heads/", "refs/tags/")):
             raise ValueError("Unexpected push ref")
-        if ref != "refs/heads/develop" or event.get("deleted"):
+        if ref not in {"refs/heads/main", "refs/heads/develop"} or event.get("deleted"):
             return False
         base, head = event["before"], event["after"]
         separator = ".."

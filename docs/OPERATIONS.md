@@ -229,7 +229,8 @@ Ed25519-файлы содержат ровно 32 сырых байта. `nasfs_
 | `tests/benchmark_e2e.sh`, `tests/benchmark_blocksize.sh`, `tests/benchmark_iops.sh` | Передачи целиком, влияние размера блока и серий мелких файлов. SFTP зависит от доступной доверенной SSH-сессии |
 
 Workflow `CI` проверяет HTML и внутренние ссылки при push в ветку или тег
-и на PR в `main` или `develop`. Эти PR и push в `develop` дополнительно запускают lint, Autotools, CMake и ASan/UBSan при изменениях
+и на PR в `main` или `develop`. Эти PR и push в `main` или `develop`
+дополнительно запускают lint, Autotools, CMake и ASan/UBSan при изменениях
 кода, сборки или CI. Итоговый статус называется `CI status`. Ручной запуск
 `CI` выполняет все проверки.
 [GitHub Actions](https://github.com/lovyagin/nasfs/actions/workflows/ci.yml).
