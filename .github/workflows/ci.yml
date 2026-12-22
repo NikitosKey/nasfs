@@ -248,3 +248,49 @@ jobs:
       pages: write
       id-token: write
     uses: ./.github/workflows/pages.yml
+
+  linux_i686:
+    name: Native Linux i686 verification
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build and test a native 32-bit userspace
+        run: |
+          test "$(uname -m)" = x86_64
+          docker run --rm --platform linux/386 \
+            -v "$GITHUB_WORKSPACE:/src:ro" i386/debian:bookworm-slim \
+            bash -euo pipefail -c '
+              test "$(readlink /proc/$$/exe)" = /usr/bin/bash
+              dpkg --print-architecture
+              apt-get update -qq
+              apt-get install -y --no-install-recommends \
+                autoconf automake build-essential ca-certificates cmake git \
+                libsqlite3-dev libssl-dev libuv1-dev libsodium-dev ninja-build \
+                openssl pkg-config procps python3 >/tmp/packages.log 2>&1 ||
+                { tail -60 /tmp/packages.log; exit 1; }
+              git clone --quiet --depth 1 --branch 0.15.0 \
+                https://github.com/open-quantum-safe/liboqs.git /tmp/liboqs
+              cmake -S /tmp/liboqs -B /tmp/oqs-build -G Ninja \
+                -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON \
+                -DOQS_DIST_BUILD=OFF -DOQS_USE_OPENSSL=ON \
+                "-DOQS_MINIMAL_BUILD=KEM_ml_kem_512;KEM_ml_kem_768;SIG_ml_dsa_44;SIG_ml_dsa_65"
+              cmake --build /tmp/oqs-build -j 4
+              cmake --install /tmp/oqs-build
+              ldconfig
+              cmake -S /src -B /tmp/nasfs-build -G Ninja \
+                -DCMAKE_BUILD_TYPE=Release -DNASFS_INSTALL_SYSTEMD=OFF
+              cmake --build /tmp/nasfs-build -j 4
+              readelf -h /tmp/nasfs-build/nasfs_client | grep -E "Class:|Machine:"
+              ctest --test-dir /tmp/nasfs-build --output-on-failure -j 3
+
+              mkdir /tmp/nasfs-src
+              tar -C /src --exclude=.git -cf - . | tar -C /tmp/nasfs-src -xf -
+              cd /tmp/nasfs-src
+              ./autogen.sh
+              mkdir /tmp/nasfs-autotools
+              cd /tmp/nasfs-autotools
+              /tmp/nasfs-src/configure --disable-systemd
+              make -j 4 check
+            '
