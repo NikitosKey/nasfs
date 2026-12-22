@@ -48,7 +48,7 @@ var searchData=
   ['spake2_5fseed_5fm_45',['SPAKE2_SEED_M',['../pake_8c.html#aaec4153ae147305a88be0fb967b3cc52',1,'pake.c']]],
   ['spake2_5fseed_5fn_46',['SPAKE2_SEED_N',['../pake_8c.html#ac556bb05c653f9951c87a62ce2d7d0ac',1,'pake.c']]],
   ['spooling_47',['spooling',['../structclient__transfer__t.html#ab8fd7a5933297caa1f92ca850601dd3c',1,'client_transfer_t']]],
-  ['staging_48',['staging',['../structnasfs__file__service__t.html#a698bca819bee9adcb32b2dd704eaba86',1,'nasfs_file_service_t']]],
+  ['staging_48',['staging',['../md_docs_2TRANSFERS.html#жизненный-цикл-staging',1,'Жизненный цикл staging'],['../structnasfs__file__service__t.html#a698bca819bee9adcb32b2dd704eaba86',1,'nasfs_file_service_t::staging']]],
   ['start_49',['start',['../index.html#quick-start',1,'Quick start'],['../structclient__transfer__t.html#a5ccccc319da341f1041d2bf1ba8d3cdf',1,'client_transfer_t::start'],['../structopen__request__t.html#a1e76abf2d0b0abdb5b34e63ec1d61c96',1,'open_request_t::start']]],
   ['state_50',['state',['../structclient__session.html#a4cd22d6e4d7e5724bb909db9f09e1cbf',1,'client_session']]],
   ['status_51',['status',['../structcheckpoint__request__t.html#a4f2f81986c64f3f45559baa47158127c',1,'checkpoint_request_t::status'],['../structpublish__request__t.html#ac130820cd0c84ade7221a8b9af13c204',1,'publish_request_t::status']]],

@@ -29,6 +29,31 @@ var NAVTREE =
     [ "Quick start", "index.html#quick-start", null ],
     [ "Documentation", "index.html#documentation", null ],
     [ "Contributing to NASFS", "md_CONTRIBUTING.html", null ],
+    [ "NASFS", "md_AGENTS.html", [
+      [ "Точка входа", "md_AGENTS.html#точка-входа", null ],
+      [ "Источник истины", "md_AGENTS.html#источник-истины", null ],
+      [ "Навигация и изменения", "md_AGENTS.html#навигация-и-изменения", null ],
+      [ "Безопасность C", "md_AGENTS.html#безопасность-c", null ]
+    ] ],
+    [ "Анализ C-кода NASFS", "md_ANALYSIS.html", [
+      [ "База компиляции и навигация в Codex", "md_ANALYSIS.html#база-компиляции-и-навигация-в-codex", null ],
+      [ "Повторяемые прогоны", "md_ANALYSIS.html#повторяемые-прогоны", null ],
+      [ "Граф кода Joern", "md_ANALYSIS.html#граф-кода-joern", null ],
+      [ "Периодический анализ CodeQL", "md_ANALYSIS.html#периодический-анализ-codeql", null ],
+      [ "Версии и происхождение инструментов", "md_ANALYSIS.html#версии-и-происхождение-инструментов", null ],
+      [ "Проверки сборки", "md_ANALYSIS.html#проверки-сборки", null ]
+    ] ],
+    [ "План рефакторинга NASFS", "md_REFACTOR__PLAN.html", [
+      [ "Точка продолжения", "md_REFACTOR__PLAN.html#точка-продолжения", null ],
+      [ "Критерий производительности", "md_REFACTOR__PLAN.html#критерий-производительности", null ],
+      [ "Будущий многопользовательский доступ", "md_REFACTOR__PLAN.html#будущий-многопользовательский-доступ", null ],
+      [ "Приёмка", "md_REFACTOR__PLAN.html#приёмка", null ]
+    ] ],
+    [ "Карта кода NASFS", "md_docs_2ARCHITECTURE.html", null ],
+    [ "Открытые замечания NASFS", "md_docs_2AUDIT.html", null ],
+    [ "Справка Doxygen и публикация Pages", "md_docs_2DOXYGEN.html", [
+      [ "Источники версий", "md_docs_2DOXYGEN.html#источники-версий", null ]
+    ] ],
     [ "Сборка, запуск и эксплуатация NASFS", "md_docs_2OPERATIONS.html", [
       [ "Варианты сборки", "md_docs_2OPERATIONS.html#варианты-сборки", null ],
       [ "Серверный конфиг", "md_docs_2OPERATIONS.html#серверный-конфиг", null ],
@@ -47,8 +72,22 @@ var NAVTREE =
     [ "Протокол, защищённый канал и вход", "md_docs_2PROTOCOL.html", [
       [ "Фрейминг поверх TCP", "md_docs_2PROTOCOL.html#фрейминг-поверх-tcp", null ],
       [ "Установление соединения", "md_docs_2PROTOCOL.html#установление-соединения", null ],
-      [ "Кадры рукопожатия и входа", "md_docs_2PROTOCOL.html#кадры-рукопожатия-и-входа", null ],
+      [ "Справочник команд", "md_docs_2PROTOCOL.html#справочник-команд", [
+        [ "Порядок файловых кадров", "md_docs_2PROTOCOL.html#порядок-файловых-кадров", null ]
+      ] ],
       [ "AUTH и состояние сервера", "md_docs_2PROTOCOL.html#auth-и-состояние-сервера", null ]
+    ] ],
+    [ "Передача и хранение файлов", "md_docs_2TRANSFERS.html", [
+      [ "PUT от локального файла до опубликованной версии", "md_docs_2TRANSFERS.html#put-от-локального-файла-до-опубликованной-версии", null ],
+      [ "GET до появления локального файла", "md_docs_2TRANSFERS.html#get-до-появления-локального-файла", [
+        [ "Локальная публикация GET", "md_docs_2TRANSFERS.html#локальная-публикация-get", null ]
+      ] ],
+      [ "Пакетные операции в одном соединении", "md_docs_2TRANSFERS.html#пакетные-операции-в-одном-соединении", null ],
+      [ "Формат контейнера", "md_docs_2TRANSFERS.html#формат-контейнера", null ],
+      [ "Серверная публикация и восстановление", "md_docs_2TRANSFERS.html#серверная-публикация-и-восстановление", [
+        [ "Жизненный цикл staging", "md_docs_2TRANSFERS.html#жизненный-цикл-staging", null ]
+      ] ],
+      [ "Владение и завершение", "md_docs_2TRANSFERS.html#владение-и-завершение", null ]
     ] ],
     [ "Версионные передачи NASFS", "md_docs_2VERSIONED__TRANSFERS.html", [
       [ "PUT", "md_docs_2VERSIONED__TRANSFERS.html#put", null ],
@@ -85,8 +124,8 @@ var NAVTREEINDEX =
 [
 "annotated.html",
 "handshake_8c.html#a2d0398406bbdb7fb748aa78a7aecf8e5",
-"storage_8c.html",
-"structnasfs__version__header__t.html#a7cb9a30716d8251ecb8b5d833a288795"
+"session_8c.html#a80d849ff64b270f9cdd0789f36250a8c",
+"structnasfs__file__service__t.html#a73ebaa6da00fed7f3efb31aa77a36868"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

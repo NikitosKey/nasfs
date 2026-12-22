@@ -21,5 +21,7 @@ var searchData=
   ['download_5fstaging_18',['download_staging',['../structclient__transfer__t.html#aa9e4eddec4b71a26d283657454b22116',1,'client_transfer_t']]],
   ['download_5fstaging_5fname_19',['download_staging_name',['../structclient__transfer__t.html#a62982e64c87631121ee70dba2b1cb3c6',1,'client_transfer_t']]],
   ['download_5ftemp_5fname_20',['download_temp_name',['../structclient__transfer__t.html#a1bb0810f52a8ed21ed9c9692711b8994',1,'client_transfer_t']]],
-  ['durable_5fsequence_21',['durable_sequence',['../structnasfs__file__service__t.html#a024d5281da2508d048be8cb14f5c4997',1,'nasfs_file_service_t']]]
+  ['doxygen_20и_20публикация_20pages_21',['Справка Doxygen и публикация Pages',['../md_docs_2DOXYGEN.html',1,'']]],
+  ['doxygen_2emd_22',['DOXYGEN.md',['../DOXYGEN_8md.html',1,'']]],
+  ['durable_5fsequence_23',['durable_sequence',['../structnasfs__file__service__t.html#a024d5281da2508d048be8cb14f5c4997',1,'nasfs_file_service_t']]]
 ];

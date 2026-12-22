@@ -2,7 +2,7 @@ var searchData=
 [
   ['name_0',['name',['../structnasfs__file__service__t.html#a2d85605af48d986e71396155e5f45d04',1,'nasfs_file_service_t']]],
   ['nas_1',['Замер на целевом NAS',['../md_docs_2VERSIONED__TRANSFERS.html#замер-на-целевом-nas',1,'']]],
-  ['nasfs_2',['NASFS',['../md_docs_2VERSIONED__TRANSFERS.html',1,'Версионные передачи NASFS'],['../md_docs_2OPERATIONS.html',1,'Сборка, запуск и эксплуатация NASFS'],['../md_CONTRIBUTING.html',1,'Contributing to NASFS'],['../index.html',1,'NASFS'],['../index.html#why-nasfs',1,'Why NASFS?']]],
+  ['nasfs_2',['NASFS',['../md_ANALYSIS.html',1,'Анализ C-кода NASFS'],['../md_docs_2VERSIONED__TRANSFERS.html',1,'Версионные передачи NASFS'],['../md_docs_2ARCHITECTURE.html',1,'Карта кода NASFS'],['../md_docs_2AUDIT.html',1,'Открытые замечания NASFS'],['../md_REFACTOR__PLAN.html',1,'План рефакторинга NASFS'],['../md_docs_2OPERATIONS.html',1,'Сборка, запуск и эксплуатация NASFS'],['../md_CONTRIBUTING.html',1,'Contributing to NASFS'],['../md_AGENTS.html',1,'NASFS'],['../index.html',1,'NASFS'],['../index.html#why-nasfs',1,'Why NASFS?']]],
   ['nasfs_5fattempt_5fid_5fsize_3',['NASFS_ATTEMPT_ID_SIZE',['../version__store_8h.html#a9c1012698564f0a7daff1afb19f274c5',1,'version_store.h']]],
   ['nasfs_5fattempt_5ft_4',['nasfs_attempt_t',['../structnasfs__attempt__t.html',1,'']]],
   ['nasfs_5fauth_5falgorithm_5fmax_5',['NASFS_AUTH_ALGORITHM_MAX',['../auth_8h.html#aa67b310e03c48267343716f3150b53d5',1,'auth.h']]],

@@ -1,15 +1,15 @@
 var indexSectionsWithContent =
 {
-  0: "[_abcdefghijklmnopqrstuvwвгдзиклмнопрсуфцэ",
+  0: "[_abcdefghijklmnopqrstuvwабвгджзиклмнопрстуфхцэ",
   1: "[cfnops",
-  2: "acdefhlmnoprsv",
+  2: "acdefhlmnoprstv",
   3: "cdeflmnopst",
   4: "abcdefghijklmnopqrstuvw",
   5: "cln",
   6: "lns",
   7: "alns",
   8: "_cdijmns",
-  9: "acdegnpqstwвгдзиклмнопрсуфцэ"
+  9: "acdegjnpqstwабвгджзиклмнопрстуфхцэ"
 };
 
 var indexSectionNames =

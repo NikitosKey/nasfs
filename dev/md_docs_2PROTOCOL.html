@@ -118,7 +118,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('md_docs_2PROTO
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><p><a class="anchor" id="протокол-защищённый-канал-и-вход"></a></p>
-<p><a class="el" href="md_docs_2OPERATIONS.html" title="Сборка, запуск и эксплуатация NASFS">Эксплуатация</a> · <a class="el" href="md_docs_2VERSIONED__TRANSFERS.html" title="Версионные передачи NASFS">Порядок файловых операций и форматы</a></p>
+<p><a class="el" href="md_docs_2ARCHITECTURE.html" title="Карта кода NASFS">Карта кода</a> · <a class="el" href="md_docs_2TRANSFERS.html" title="Передача и хранение файлов">Передача и хранение</a> · <a class="el" href="md_docs_2OPERATIONS.html" title="Сборка, запуск и эксплуатация NASFS">Эксплуатация</a></p>
 <h1 class="doxsection"><a class="anchor" id="фрейминг-поверх-tcp"></a>
 Фрейминг поверх TCP</h1>
 <div class="fragment"><div class="line">offset     0                        4          5</div>
@@ -168,12 +168,12 @@ sequenceDiagram
 <p>Сервер перебирает предложения клиента в заданном им порядке, учитывает собственную политику и доступность реализации. В коде закреплены профили <span class="tt">ML-KEM-512</span> (1), <span class="tt">ML-KEM-768</span> (2), <span class="tt">Kyber512</span> (3), <span class="tt">Kyber768</span> (4). Доступность KEM зависит от сборки liboqs. Реализованный управляющий шифр — <span class="tt">xchacha20poly1305</span> через libsodium secretstream. <a class="el" href="session_8c.html" title="server/src/network/session.c">Выбор на сервере</a>, <a class="el" href="handshake_8c.html" title="common/src/handshake.c">профили, transcript и вывод ключей</a>.</p>
 <p>Подпись Ed25519 охватывает transcript с хешем байтов HELLO и байтами выбора до подписи. Из секрета KEM и transcript выводятся отдельные 32-байтовые значения для клиентского control stream, серверного control stream, серверного Finished и контекста клиентского AUTH. Finished связывает хеш payload <span class="tt">PQC_CIPHERTEXT</span> с серверным заголовком потока. Клиент проверяет Finished перед первым кадром входа. Размеры KEM-полей определяет выбранный алгоритм. В коде хеши transcript и Finished используют 32-байтовый результат BLAKE2b. Transcript включает строку домена с завершающим NUL, хеш HELLO и хеш selection. Параметр назначения для производных значений задан перечислением <span class="tt"><a class="el" href="handshake_8h.html#ab435f7521ee57fd27863adfea8de787e">nasfs_handshake_key_purpose_t</a></span>. <a class="el" href="handshake_8c.html" title="common/src/handshake.c">Кодек handshake</a>, <a class="el" href="client_8c.html" title="client/src/client.c">обработчики</a>.</p>
 <p>После handshake команды входа и управляющие кадры файловых операций проходят через secretstream. Байт команды передаётся как associated data и проверяется вместе с payload. Приём ожидает тег <span class="tt">TAG_MESSAGE</span>. Сервер посылает <span class="tt">ERROR</span> открытым при несовместимом handshake и защищённым после установки канала. <span class="tt">PUT_DATA</span>, <span class="tt">GET_DATA</span>, <span class="tt">PUT_PARITY</span> и <span class="tt">GET_REPAIR_DATA</span> передаются вне secretstream. Внешний тип и длина кадра видны на транспорте.</p>
-<h1 class="doxsection"><a class="anchor" id="кадры-рукопожатия-и-входа"></a>
-Кадры рукопожатия и входа</h1>
-<p>Поля в таблице описаны до применения secretstream. <span class="tt">u16be</span>, <span class="tt">u32be</span> и <span class="tt">u64be</span> обозначают целые числа в сетевом порядке.</p>
+<h1 class="doxsection"><a class="anchor" id="справочник-команд"></a>
+Справочник команд</h1>
+<p>Payload приведён до применения secretstream. <span class="tt">u16be</span>, <span class="tt">u32be</span> и <span class="tt">u64be</span> обозначают целые числа в сетевом порядке. Имя состоит из одного компонента длиной 1–255 байт. CLI добавляет NUL, сервер допускает один завершающий NUL. Внутренний NUL, разделители <span class="tt">/</span> и <span class="tt">\</span>, имена <span class="tt">.</span>, <span class="tt">..</span> и зарезервированные служебные имена отклоняются. <a class="el" href="storage_8c.html" title="server/src/storage.c">Разбор имени</a>.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
-<th class="markdownTableHeadNone">Код  </th><th class="markdownTableHeadNone">Команда  </th><th class="markdownTableHeadNone">Направление  </th><th class="markdownTableHeadNone">Payload и применение  </th></tr>
+<th class="markdownTableHeadNone">Код  </th><th class="markdownTableHeadNone">Команда  </th><th class="markdownTableHeadNone">Направление  </th><th class="markdownTableHeadNone">Payload  </th></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">0x05</span>  </td><td class="markdownTableBodyNone"><span class="tt">HELLO</span>  </td><td class="markdownTableBodyNone">C → S  </td><td class="markdownTableBodyNone">32 байта nonce, две длины u16be, CSV KEM и CSV шифров  </td></tr>
 <tr class="markdownTableRowEven">
@@ -183,17 +183,70 @@ sequenceDiagram
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">0x06</span>  </td><td class="markdownTableBodyNone"><span class="tt">READY</span>  </td><td class="markdownTableBodyNone">S → C  </td><td class="markdownTableBodyNone">24-байтовый заголовок серверного secretstream и 32 байта Finished  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">0x10</span>  </td><td class="markdownTableBodyNone"><span class="tt">AUTH</span>  </td><td class="markdownTableBodyNone">C → S  </td><td class="markdownTableBodyNone">Шесть полей с префиксами u32be, см. ниже  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">0x10</span>  </td><td class="markdownTableBodyNone"><span class="tt">AUTH</span>  </td><td class="markdownTableBodyNone">C → S  </td><td class="markdownTableBodyNone">Шесть полей с префиксами u32be  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">0x11</span>  </td><td class="markdownTableBodyNone"><span class="tt">AUTH_ACK</span>  </td><td class="markdownTableBodyNone">S → C  </td><td class="markdownTableBodyNone">Пустой payload. Соединение допущено к файловым операциям  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">0x11</span>  </td><td class="markdownTableBodyNone"><span class="tt">AUTH_ACK</span>  </td><td class="markdownTableBodyNone">S → C  </td><td class="markdownTableBodyNone">Пусто. Соединение допущено к файловым операциям  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">0x12</span>  </td><td class="markdownTableBodyNone"><span class="tt">PUT_REQ</span>  </td><td class="markdownTableBodyNone">C → S  </td><td class="markdownTableBodyNone">Режим (1), канонический заголовок (160), имя. <span class="tt">0x32</span> публикует при совпадении родителя, <span class="tt">0x33</span> требует свободного имени и нулевого родителя  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">0x13</span>  </td><td class="markdownTableBodyNone"><span class="tt">PUT_ACK</span>  </td><td class="markdownTableBodyNone">S → C  </td><td class="markdownTableBodyNone">После открытия staging. Для <span class="tt">PUT_REQ</span> пусто, для <span class="tt">PUT_RESUME</span> u64be с номером следующей записи  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">0x14</span>  </td><td class="markdownTableBodyNone"><span class="tt">PUT_DONE</span>  </td><td class="markdownTableBodyNone">C → S  </td><td class="markdownTableBodyNone">Доказательство (128) после всех записей  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">0x15</span>  </td><td class="markdownTableBodyNone"><span class="tt">GET_REQ</span>  </td><td class="markdownTableBodyNone">C → S  </td><td class="markdownTableBodyNone">Режим (1), ID (16), дайджест (32), смещение и длина в байтах plaintext (по u64be). Режим <span class="tt">0x32</span> обычный, <span class="tt">0x34</span> запрашивает индекс принудительно. Длина <span class="tt">UINT64_MAX</span> означает до конца файла  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">0x16</span>  </td><td class="markdownTableBodyNone"><span class="tt">GET_ACK</span>  </td><td class="markdownTableBodyNone">S → C  </td><td class="markdownTableBodyNone">Заголовок (160) и доказательство (128)  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">0x17</span>  </td><td class="markdownTableBodyNone"><span class="tt">GET_DONE</span>  </td><td class="markdownTableBodyNone">S → C  </td><td class="markdownTableBodyNone">Пусто. Сервер закончил выдачу  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">0x18</span>  </td><td class="markdownTableBodyNone"><span class="tt">PUT_BLOCK_META</span>  </td><td class="markdownTableBodyNone">C → S  </td><td class="markdownTableBodyNone">Строка индекса (44) для следующей записи данных или чётности  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">0x19</span>  </td><td class="markdownTableBodyNone"><span class="tt">GET_BLOCK_META</span>  </td><td class="markdownTableBodyNone">S → C  </td><td class="markdownTableBodyNone">Строка индекса (44) перед соответствующим <span class="tt">GET_DATA</span>  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">0x1A</span>  </td><td class="markdownTableBodyNone"><span class="tt">PAKE_HELLO</span>  </td><td class="markdownTableBodyNone">C → S  </td><td class="markdownTableBodyNone">Длина метода u8, длина имени u8, метод, имя, 32-байтовая доля X  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">0x1B</span>  </td><td class="markdownTableBodyNone"><span class="tt">PAKE_RESPONSE</span>  </td><td class="markdownTableBodyNone">S → C  </td><td class="markdownTableBodyNone">32-байтовая доля Y  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">0x1B</span>  </td><td class="markdownTableBodyNone"><span class="tt">PAKE_RESPONSE</span>  </td><td class="markdownTableBodyNone">S → C  </td><td class="markdownTableBodyNone">32-байтовая серверная доля Y  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">0xFF</span>  </td><td class="markdownTableBodyNone"><span class="tt">ERROR</span>  </td><td class="markdownTableBodyNone">S → C  </td><td class="markdownTableBodyNone">Текст причины, обработчик клиента завершает соединение  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">0x1C</span>  </td><td class="markdownTableBodyNone"><span class="tt">PUT_RESULT</span>  </td><td class="markdownTableBodyNone">S → C  </td><td class="markdownTableBodyNone">Один байт статуса, значения приведены ниже  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">0x1D</span>  </td><td class="markdownTableBodyNone"><span class="tt">RESOLVE</span>  </td><td class="markdownTableBodyNone">C → S  </td><td class="markdownTableBodyNone">Имя  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">0x1E</span>  </td><td class="markdownTableBodyNone"><span class="tt">RESOLVED</span>  </td><td class="markdownTableBodyNone">S → C  </td><td class="markdownTableBodyNone">ID (16) и дайджест текущей версии (32) либо пусто, если имени нет  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">0x1F</span>  </td><td class="markdownTableBodyNone"><span class="tt">GET_INDEX</span>  </td><td class="markdownTableBodyNone">S → C  </td><td class="markdownTableBodyNone">Одна строка полного индекса (44)  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">0x20</span>  </td><td class="markdownTableBodyNone"><span class="tt">PUT_DATA</span>  </td><td class="markdownTableBodyNone">C → S  </td><td class="markdownTableBodyNone">Шифротекст блока с тегом  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">0x21</span>  </td><td class="markdownTableBodyNone"><span class="tt">GET_DATA</span>  </td><td class="markdownTableBodyNone">S → C  </td><td class="markdownTableBodyNone">Шифротекст блока с тегом  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">0x22</span>  </td><td class="markdownTableBodyNone"><span class="tt">COLLECT</span>  </td><td class="markdownTableBodyNone">C → S  </td><td class="markdownTableBodyNone">Пусто. Запрос очистки после AUTH  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">0x23</span>  </td><td class="markdownTableBodyNone"><span class="tt">COLLECTED</span>  </td><td class="markdownTableBodyNone">S → C  </td><td class="markdownTableBodyNone">Пусто. Очистка завершена  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">0x24</span>  </td><td class="markdownTableBodyNone"><span class="tt">GET_ADVANCE</span>  </td><td class="markdownTableBodyNone">C → S  </td><td class="markdownTableBodyNone">Пусто. Клиент подтвердил обработку блока версии с ECC  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">0x25</span>  </td><td class="markdownTableBodyNone"><span class="tt">GET_REPAIR</span>  </td><td class="markdownTableBodyNone">C → S  </td><td class="markdownTableBodyNone">Пусто. Запрос группы ECC для последнего блока, ожидающего подтверждения  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">0x26</span>  </td><td class="markdownTableBodyNone"><span class="tt">GET_REPAIR_DONE</span>  </td><td class="markdownTableBodyNone">S → C  </td><td class="markdownTableBodyNone">Пусто. Группа передана, сервер ждёт подтверждения блока  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">0x27</span>  </td><td class="markdownTableBodyNone"><span class="tt">PUT_PARITY</span>  </td><td class="markdownTableBodyNone">C → S  </td><td class="markdownTableBodyNone">Байты чётности  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">0x28</span>  </td><td class="markdownTableBodyNone"><span class="tt">GET_REPAIR_DATA</span>  </td><td class="markdownTableBodyNone">S → C  </td><td class="markdownTableBodyNone">Строка индекса (44) и тело одной записи группы, данные либо чётность  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">0x29</span>  </td><td class="markdownTableBodyNone"><span class="tt">PUT_RESUME</span>  </td><td class="markdownTableBodyNone">C → S  </td><td class="markdownTableBodyNone">Токен (32), ожидаемый дайджест (32), далее payload <span class="tt">PUT_REQ</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">0xFF</span>  </td><td class="markdownTableBodyNone"><span class="tt">ERROR</span>  </td><td class="markdownTableBodyNone">S → C  </td><td class="markdownTableBodyNone">Текст причины. CLI завершает соединение  </td></tr>
 </table>
-<p>Порядок и направления проверены по <a class="el" href="protocol_8h.html" title="common/include/protocol.h">перечислению</a>, <a class="el" href="session_8c.html" title="server/src/network/session.c">серверному диспетчеру</a> и <a class="el" href="client_8c.html" title="client/src/client.c">клиентскому обработчику</a>.</p>
+<p>Строка индекса содержит номер записи (u64be, начиная с нуля), длину тела (u32be) и его хеш (32 байта). Канонический заголовок, доказательство и раскладка записей описаны в <a class="el" href="md_docs_2TRANSFERS.html#формат-контейнера" title="Формат контейнера">формате контейнера</a>. <a class="el" href="protocol_8c.html" title="common/src/protocol.c">Кодек кадров</a>, <a class="el" href="file__service_8c.html" title="server/src/file_service.c">файловый диспетчер</a>, <a class="el" href="client_8c.html" title="client/src/client.c">клиент</a>.</p>
+<h2 class="doxsection"><a class="anchor" id="порядок-файловых-кадров"></a>
+Порядок файловых кадров</h2>
+<ul>
+<li>CLI разрешает имя перед новым PUT или GET по имени. GET по ID и дайджесту сразу посылает <span class="tt">GET_REQ</span>. <span class="tt">collect</span> удаляет заменённые версии по сроку хранения и очищает просроченные попытки PUT. Открытый GET продолжает чтение со своим fd.</li>
+<li>После <span class="tt">PUT_ACK</span> клиент передаёт пары <span class="tt">PUT_BLOCK_META</span> и <span class="tt">PUT_DATA</span> либо <span class="tt">PUT_PARITY</span> в порядке записей. <span class="tt">PUT_DONE</span> завершает поток записей. Сервер сверяет доказательство и ждёт окончания записей на диск перед публикацией. Повтор <span class="tt">PUT_RESUME</span> может сразу получить сохранённый <span class="tt">PUT_RESULT</span>. Если попытка активна, передача продолжается с позиции из <span class="tt">PUT_ACK</span>.</li>
+<li>Статусы <span class="tt">PUT_RESULT</span> — <span class="tt">0</span> публикация подтверждена, <span class="tt">1</span> отказ, <span class="tt">2</span> конфликт имени, ID или родителя, <span class="tt">3</span> превышение квоты, <span class="tt">4</span> исход публикации не установлен. Отказ при открытии или резервировании возможен до <span class="tt">PUT_ACK</span>. При ошибке протокола, I/O или обрыве сессия может закрыться без <span class="tt">PUT_RESULT</span>.</li>
+<li>После <span class="tt">GET_ACK</span> при непустом индексе сервер передаёт все <span class="tt">GET_INDEX</span> до данных, если запрошен диапазон, включён ECC или указан режим <span class="tt">0x34</span>. Затем идут пары <span class="tt">GET_BLOCK_META</span> и <span class="tt">GET_DATA</span> для блоков, покрывающих диапазон. При обычном полном GET без ECC индекс составляется из этих метаданных. <span class="tt">GET_DONE</span> имеет пустой payload даже для пустого файла.</li>
+<li>При ECC после каждой пары метаданных и данных сервер ждёт <span class="tt">GET_ADVANCE</span>. До подтверждения клиент может один раз запросить группу через <span class="tt">GET_REPAIR</span>, получить её через <span class="tt">GET_REPAIR_DATA</span> и <span class="tt">GET_REPAIR_DONE</span>, восстановить и проверить блок, а затем подтвердить его. Пустой файл завершается без подтверждений блоков.</li>
+</ul>
 <h1 class="doxsection"><a class="anchor" id="auth-и-состояние-сервера"></a>
 AUTH и состояние сервера</h1>
 <p>Поля <span class="tt">AUTH</span> идут в порядке <span class="tt">method, username, pake_proof, sig_algorithm, public_key, signature</span>. Каждое начинается с длины u32be. Строковые поля передаются без NUL. Неиспользуемое поле имеет нулевую длину. <span class="tt">pake_proof</span> содержит 32 сырых байта. <a class="el" href="auth_8c.html" title="common/src/auth.c">Кодек</a>.</p>
