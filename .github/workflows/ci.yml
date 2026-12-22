@@ -261,8 +261,9 @@ jobs:
           test "$(uname -m)" = x86_64
           docker run --rm --platform linux/386 \
             -v "$GITHUB_WORKSPACE:/src:ro" i386/debian:bookworm-slim \
-            bash -euo pipefail -c '
+            setarch i686 bash -euo pipefail -c '
               test "$(readlink /proc/$$/exe)" = /usr/bin/bash
+              test "$(uname -m)" = i686
               dpkg --print-architecture
               apt-get update -qq
               apt-get install -y --no-install-recommends \
