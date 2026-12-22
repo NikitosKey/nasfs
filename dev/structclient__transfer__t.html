@@ -134,6 +134,7 @@ Data Fields</h2></td></tr>
 <tr class="memitem:a5917564d7ef4d37ab3f5a1e81ed100c2" id="r_a5917564d7ef4d37ab3f5a1e81ed100c2"><td class="memItemLeft">const char *&#160;</td><td class="memItemRight"><a class="el" href="#a5917564d7ef4d37ab3f5a1e81ed100c2">remote_filename</a></td></tr>
 <tr class="memitem:ad7c5e5ac81eee7e2440ec6fc6653f7e6" id="r_ad7c5e5ac81eee7e2440ec6fc6653f7e6"><td class="memItemLeft">char *&#160;</td><td class="memItemRight"><a class="el" href="#ad7c5e5ac81eee7e2440ec6fc6653f7e6">download_parent</a></td></tr>
 <tr class="memitem:a3a31a39770d0c2d4d07df2e31e11412e" id="r_a3a31a39770d0c2d4d07df2e31e11412e"><td class="memItemLeft">const char *&#160;</td><td class="memItemRight"><a class="el" href="#a3a31a39770d0c2d4d07df2e31e11412e">download_name</a></td></tr>
+<tr class="memitem:a47304e4ed829f40b8d7f84df2be1ce8e" id="r_a47304e4ed829f40b8d7f84df2be1ce8e"><td class="memItemLeft">const char *&#160;</td><td class="memItemRight"><a class="el" href="#a47304e4ed829f40b8d7f84df2be1ce8e">download_checkpoint_name</a></td></tr>
 <tr class="memitem:a751c6191ed8e77d003c5a8da056fb36c" id="r_a751c6191ed8e77d003c5a8da056fb36c"><td class="memItemLeft">const char *&#160;</td><td class="memItemRight"><a class="el" href="#a751c6191ed8e77d003c5a8da056fb36c">checkpoint</a></td></tr>
 <tr class="memitem:a021a00d912529bc83384573dffe6fe97" id="r_a021a00d912529bc83384573dffe6fe97"><td class="memItemLeft">FILE *&#160;</td><td class="memItemRight"><a class="el" href="#a021a00d912529bc83384573dffe6fe97">index_file</a></td></tr>
 <tr class="memitem:a699c7af8d2ad147b79457332164dd21b" id="r_a699c7af8d2ad147b79457332164dd21b"><td class="memItemLeft">uint8_t *&#160;</td><td class="memItemRight"><a class="el" href="#a699c7af8d2ad147b79457332164dd21b">parity</a> [<a class="el" href="ecc_8h.html#a6b231fe4196d389c3858377560339d7c">NASFS_ECC_MAX_PARITY</a>]</td></tr>
@@ -159,6 +160,7 @@ Data Fields</h2></td></tr>
 <tr class="memitem:a5115d488c25f9f17acbba37e8e23a044" id="r_a5115d488c25f9f17acbba37e8e23a044"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a5115d488c25f9f17acbba37e8e23a044">resume_fd</a></td></tr>
 <tr class="memitem:ab8fd7a5933297caa1f92ca850601dd3c" id="r_ab8fd7a5933297caa1f92ca850601dd3c"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ab8fd7a5933297caa1f92ca850601dd3c">spooling</a></td></tr>
 <tr class="memitem:a742b05453dd5bf6a44ad4cd67e3f3780" id="r_a742b05453dd5bf6a44ad4cd67e3f3780"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a742b05453dd5bf6a44ad4cd67e3f3780">download_directory</a></td></tr>
+<tr class="memitem:ae820b235991b80a5c07dc50b77b907d5" id="r_ae820b235991b80a5c07dc50b77b907d5"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ae820b235991b80a5c07dc50b77b907d5">download_checkpoint_directory</a></td></tr>
 <tr class="memitem:aa9e4eddec4b71a26d283657454b22116" id="r_aa9e4eddec4b71a26d283657454b22116"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#aa9e4eddec4b71a26d283657454b22116">download_staging</a></td></tr>
 <tr class="memitem:ad07fa9b9046c045e473be6dfa197018f" id="r_ad07fa9b9046c045e473be6dfa197018f"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ad07fa9b9046c045e473be6dfa197018f">download_had_destination</a></td></tr>
 <tr class="memitem:a121e02e0da111bb5dde6b1d7618a9656" id="r_a121e02e0da111bb5dde6b1d7618a9656"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a121e02e0da111bb5dde6b1d7618a9656">put_ack_pending</a></td></tr>
@@ -183,7 +185,7 @@ Data Fields</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock">
-<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00062">62</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00066">66</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
 </div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Field Documentation</h2>
 <a id="a8b57b683534fb1e623f6fc671731c5c8" name="a8b57b683534fb1e623f6fc671731c5c8"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a8b57b683534fb1e623f6fc671731c5c8">&#9670;&#160;</a></span>batch_upload_exclusive</h2>
@@ -197,7 +199,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00101">101</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00107">107</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
 
 </div>
 </div>
@@ -213,7 +215,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00070">70</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00075">75</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
 
 </div>
 </div>
@@ -229,7 +231,39 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00090">90</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00095">95</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
+
+</div>
+</div>
+<a id="ae820b235991b80a5c07dc50b77b907d5" name="ae820b235991b80a5c07dc50b77b907d5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae820b235991b80a5c07dc50b77b907d5">&#9670;&#160;</a></span>download_checkpoint_directory</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int client_transfer_t::download_checkpoint_directory</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00100">100</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
+
+</div>
+</div>
+<a id="a47304e4ed829f40b8d7f84df2be1ce8e" name="a47304e4ed829f40b8d7f84df2be1ce8e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a47304e4ed829f40b8d7f84df2be1ce8e">&#9670;&#160;</a></span>download_checkpoint_name</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char* client_transfer_t::download_checkpoint_name</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00074">74</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
 
 </div>
 </div>
@@ -245,7 +279,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00094">94</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00099">99</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
 
 </div>
 </div>
@@ -261,7 +295,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00096">96</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00102">102</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
 
 </div>
 </div>
@@ -277,7 +311,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00065">65</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00069">69</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
 
 </div>
 </div>
@@ -293,7 +327,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00069">69</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00073">73</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
 
 </div>
 </div>
@@ -309,7 +343,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00068">68</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00072">72</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
 
 </div>
 </div>
@@ -325,7 +359,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00095">95</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00101">101</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
 
 </div>
 </div>
@@ -341,7 +375,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00115">115</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00121">121</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
 
 </div>
 </div>
@@ -357,7 +391,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00114">114</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00120">120</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
 
 </div>
 </div>
@@ -373,7 +407,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00110">110</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00116">116</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
 
 </div>
 </div>
@@ -389,7 +423,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00086">86</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00091">91</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
 
 </div>
 </div>
@@ -405,7 +439,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00089">89</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00094">94</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
 
 </div>
 </div>
@@ -421,7 +455,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00074">74</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00079">79</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
 
 </div>
 </div>
@@ -437,7 +471,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00085">85</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00090">90</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
 
 </div>
 </div>
@@ -453,7 +487,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00099">99</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00105">105</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
 
 </div>
 </div>
@@ -469,7 +503,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00102">102</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00108">108</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
 
 </div>
 </div>
@@ -485,7 +519,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00087">87</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00092">92</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
 
 </div>
 </div>
@@ -501,7 +535,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00063">63</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00067">67</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
 
 </div>
 </div>
@@ -517,7 +551,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00071">71</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00076">76</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
 
 </div>
 </div>
@@ -533,7 +567,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00076">76</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00081">81</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
 
 </div>
 </div>
@@ -549,7 +583,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00111">111</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00117">117</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
 
 </div>
 </div>
@@ -565,7 +599,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00064">64</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00068">68</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
 
 </div>
 </div>
@@ -581,7 +615,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00104">104</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00110">110</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
 
 </div>
 </div>
@@ -597,7 +631,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00082">82</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00087">87</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
 
 </div>
 </div>
@@ -613,7 +647,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00080">80</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00085">85</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
 
 </div>
 </div>
@@ -629,7 +663,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00081">81</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00086">86</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
 
 </div>
 </div>
@@ -645,7 +679,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00084">84</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00089">89</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
 
 </div>
 </div>
@@ -661,7 +695,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00091">91</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00096">96</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
 
 </div>
 </div>
@@ -677,7 +711,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00066">66</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00070">70</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
 
 </div>
 </div>
@@ -693,7 +727,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00072">72</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00077">77</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
 
 </div>
 </div>
@@ -709,7 +743,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00103">103</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00109">109</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
 
 </div>
 </div>
@@ -725,7 +759,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00097">97</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00103">103</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
 
 </div>
 </div>
@@ -741,7 +775,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00098">98</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00104">104</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
 
 </div>
 </div>
@@ -757,7 +791,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00067">67</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00071">71</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
 
 </div>
 </div>
@@ -773,7 +807,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00105">105</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00111">111</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
 
 </div>
 </div>
@@ -789,7 +823,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00106">106</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00112">112</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
 
 </div>
 </div>
@@ -805,7 +839,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00107">107</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00113">113</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
 
 </div>
 </div>
@@ -821,7 +855,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00109">109</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00115">115</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
 
 </div>
 </div>
@@ -837,7 +871,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00073">73</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00078">78</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
 
 </div>
 </div>
@@ -853,7 +887,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00077">77</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00082">82</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
 
 </div>
 </div>
@@ -869,7 +903,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00108">108</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00114">114</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
 
 </div>
 </div>
@@ -885,7 +919,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00078">78</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00083">83</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
 
 </div>
 </div>
@@ -901,7 +935,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00100">100</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00106">106</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
 
 </div>
 </div>
@@ -917,7 +951,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00079">79</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00084">84</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
 
 </div>
 </div>
@@ -933,7 +967,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00092">92</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00097">97</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
 
 </div>
 </div>
@@ -949,7 +983,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00113">113</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00119">119</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
 
 </div>
 </div>
@@ -965,7 +999,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00112">112</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00118">118</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
 
 </div>
 </div>
@@ -981,7 +1015,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00075">75</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00080">80</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
 
 </div>
 </div>
@@ -997,7 +1031,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00093">93</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00098">98</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
 
 </div>
 </div>
@@ -1013,7 +1047,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00083">83</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00088">88</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
 
 </div>
 </div>
@@ -1029,7 +1063,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00088">88</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="client_8c_source.html#l00093">93</a> of file <a class="el" href="client_8c_source.html">client.c</a>.</p>
 
 </div>
 </div>

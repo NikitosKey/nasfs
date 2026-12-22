@@ -3,6 +3,8 @@ var structclient__transfer__t =
     [ "batch_upload_exclusive", "structclient__transfer__t.html#a8b57b683534fb1e623f6fc671731c5c8", null ],
     [ "checkpoint", "structclient__transfer__t.html#a751c6191ed8e77d003c5a8da056fb36c", null ],
     [ "current_op", "structclient__transfer__t.html#a1815555cd3084d4c283e63afa96b8685", null ],
+    [ "download_checkpoint_directory", "structclient__transfer__t.html#ae820b235991b80a5c07dc50b77b907d5", null ],
+    [ "download_checkpoint_name", "structclient__transfer__t.html#a47304e4ed829f40b8d7f84df2be1ce8e", null ],
     [ "download_directory", "structclient__transfer__t.html#a742b05453dd5bf6a44ad4cd67e3f3780", null ],
     [ "download_had_destination", "structclient__transfer__t.html#ad07fa9b9046c045e473be6dfa197018f", null ],
     [ "download_initial_destination", "structclient__transfer__t.html#a1071065f081c2aed33d07afdd081a882", null ],

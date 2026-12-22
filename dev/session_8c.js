@@ -9,6 +9,7 @@ var session_8c =
     [ "session_finish_close", "session_8c.html#afbd5407126d6eec0a8684f8e8dad6d70", null ],
     [ "session_load_identity", "session_8c.html#a3174a272c19350915dea8acc31549557", null ],
     [ "session_on_new_connection", "session_8c.html#a37188f087e84d0a1cffc96c3e67b6058", null ],
+    [ "session_pause_read", "session_8c.html#aaca75a0f72a2cb0d97954697db5ffe43", null ],
     [ "session_resume_read", "session_8c.html#a760be2d97f056427b53368f4b58a6d69", null ],
     [ "session_send_frame", "session_8c.html#a40dd880895a9339ef995542a61dd8533", null ]
 ];

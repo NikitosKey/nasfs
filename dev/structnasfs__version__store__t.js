@@ -6,6 +6,6 @@ var structnasfs__version__store__t =
     [ "lock", "structnasfs__version__store__t.html#ad10c3561d3c0e659db80441bd80d9868", null ],
     [ "mutex", "structnasfs__version__store__t.html#a57fb9aff6045cf4090da561c4f0239b6", null ],
     [ "quota", "structnasfs__version__store__t.html#ad067cbf954e40ef3eba90e2c6b7a4a2d", null ],
-    [ "reserved_bytes", "structnasfs__version__store__t.html#a0f4fb69be8fe5c8fe23c64c1dd8c650d", null ],
+    [ "reserved_bytes", "structnasfs__version__store__t.html#adb6cfce4621979e99237a087ada3aff6", null ],
     [ "retention", "structnasfs__version__store__t.html#aa501f99ccf2553eeff3bd3367f4e7915", null ]
 ];

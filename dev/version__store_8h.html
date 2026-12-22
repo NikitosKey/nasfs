@@ -124,6 +124,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('version__store
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><code>#include &lt;sqlite3.h&gt;</code><br />
+<code>#include &lt;stdatomic.h&gt;</code><br />
 <code>#include &lt;stdint.h&gt;</code><br />
 <code>#include &lt;uv.h&gt;</code><br />
 <code>#include &quot;<a class="el" href="version_8h_source.html">version.h</a>&quot;</code><br />
@@ -172,7 +173,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="version__store_8h_source.html#l00015">15</a> of file <a class="el" href="version__store_8h_source.html">version_store.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="version__store_8h_source.html#l00016">16</a> of file <a class="el" href="version__store_8h_source.html">version_store.h</a>.</p>
 
 </div>
 </div>
@@ -188,7 +189,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="version__store_8h_source.html#l00014">14</a> of file <a class="el" href="version__store_8h_source.html">version_store.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="version__store_8h_source.html#l00015">15</a> of file <a class="el" href="version__store_8h_source.html">version_store.h</a>.</p>
 
 </div>
 </div>
@@ -243,7 +244,7 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 <p>Open or create a resumable PUT. Initialize the index and restore its state through the durable sequence when reopening an in-progress attempt. The caller initializes <code class="param">seq</code> to zero before opening a new attempt. </p><dl class="section return"><dt>Returns</dt><dd>A caller-owned writable fd holding an exclusive lock (released on close), UV_EALREADY with the saved outcome in <code class="param">result</code>, or another negative error. The journal retains unfinished staging across close. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="version__store_8c_source.html#l00543">543</a> of file <a class="el" href="version__store_8c_source.html">version_store.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="version__store_8c_source.html#l00551">551</a> of file <a class="el" href="version__store_8c_source.html">version_store.c</a>.</p>
 
 </div>
 </div>
@@ -277,7 +278,7 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 <p>Sync the borrowed staging fd before advancing the journal to <code class="param">next</code>. The caller must finish the corresponding writes before this call. </p><dl class="section return"><dt>Returns</dt><dd>0 on success or a negative libuv error. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="version__store_8c_source.html#l00580">580</a> of file <a class="el" href="version__store_8c_source.html">version_store.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="version__store_8c_source.html#l00590">590</a> of file <a class="el" href="version__store_8c_source.html">version_store.c</a>.</p>
 
 </div>
 </div>
@@ -297,7 +298,7 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 <p>Collect expired attempts and superseded versions past their retention time. </p><dl class="section return"><dt>Returns</dt><dd>0 on success or a negative libuv error. Cleanup can make partial progress before an error. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="version__store_8c_source.html#l00798">798</a> of file <a class="el" href="version__store_8c_source.html">version_store.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="version__store_8c_source.html#l00808">808</a> of file <a class="el" href="version__store_8c_source.html">version_store.c</a>.</p>
 
 </div>
 </div>
@@ -321,7 +322,7 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 <p>Best-effort unlink of the staging basename. The caller owns any fd. </p>
 
-<p class="definition">Definition at line <a class="el" href="version__store_8c_source.html#l00362">362</a> of file <a class="el" href="version__store_8c_source.html">version_store.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="version__store_8c_source.html#l00366">366</a> of file <a class="el" href="version__store_8c_source.html">version_store.c</a>.</p>
 
 </div>
 </div>
@@ -350,7 +351,7 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 <p>Open the exact version for reading. An open descriptor survives collection. </p><dl class="section return"><dt>Returns</dt><dd>A caller-owned fd to close, UV_ENOENT, or another negative error. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="version__store_8c_source.html#l00304">304</a> of file <a class="el" href="version__store_8c_source.html">version_store.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="version__store_8c_source.html#l00308">308</a> of file <a class="el" href="version__store_8c_source.html">version_store.c</a>.</p>
 
 </div>
 </div>
@@ -399,7 +400,7 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 <p>Publish a complete, synchronized staged container if its parent is current. The caller retains the staging name and fd and handles staging cleanup. A NULL <code class="param">attempt</code> denotes a plain PUT and consumes its matching reservation on every return path. A resumed PUT records success with the catalog update. </p><dl class="section return"><dt>Returns</dt><dd>0 on commit, UV_EEXIST for conflict, UV_ENOSPC for quota, UV_EAGAIN if publication could not be established, or another error. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="version__store_8c_source.html#l00666">666</a> of file <a class="el" href="version__store_8c_source.html">version_store.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="version__store_8c_source.html#l00676">676</a> of file <a class="el" href="version__store_8c_source.html">version_store.c</a>.</p>
 
 </div>
 </div>
@@ -421,9 +422,9 @@ Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Release a matching reservation which has not been consumed by publish. </p>
+<p>Release a matching reservation which has not been consumed by publish. Safe on the event loop while a worker holds the catalog mutex. </p>
 
-<p class="definition">Definition at line <a class="el" href="version__store_8c_source.html#l00402">402</a> of file <a class="el" href="version__store_8c_source.html">version_store.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="version__store_8c_source.html#l00412">412</a> of file <a class="el" href="version__store_8c_source.html">version_store.c</a>.</p>
 
 </div>
 </div>
@@ -447,7 +448,7 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 <p>Reserve <code class="param">size</code> bytes for a plain PUT. Release on abandonment, or let <a class="el" href="#adaad2840fc1e509f3e9755045e3a4731">nasfs_version_publish()</a> consume the reservation. </p><dl class="section return"><dt>Returns</dt><dd>0 on success, UV_ENOSPC at quota, or a negative error. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="version__store_8c_source.html#l00390">390</a> of file <a class="el" href="version__store_8c_source.html">version_store.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="version__store_8c_source.html#l00394">394</a> of file <a class="el" href="version__store_8c_source.html">version_store.c</a>.</p>
 
 </div>
 </div>
@@ -503,7 +504,7 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 <p>Create a private staging file and copy its basename into <code class="param">name</code>. </p><dl class="section return"><dt>Returns</dt><dd>A caller-owned writable fd to close, or a negative libuv error. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="version__store_8c_source.html#l00342">342</a> of file <a class="el" href="version__store_8c_source.html">version_store.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="version__store_8c_source.html#l00346">346</a> of file <a class="el" href="version__store_8c_source.html">version_store.c</a>.</p>
 
 </div>
 </div>
@@ -523,7 +524,7 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 <p>Release a successfully opened store after all callers and workers drain. </p>
 
-<p class="definition">Definition at line <a class="el" href="version__store_8c_source.html#l00268">268</a> of file <a class="el" href="version__store_8c_source.html">version_store.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="version__store_8c_source.html#l00272">272</a> of file <a class="el" href="version__store_8c_source.html">version_store.c</a>.</p>
 
 </div>
 </div>
@@ -562,7 +563,7 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 <p>Open the catalog under <code class="param">root</code> and acquire its exclusive process lock. A successful store owns the SQLite connection, directory and lock descriptors, and mutex. The root string is borrowed for the call. Quota is in bytes and zero disables it. Both retention values are in seconds. </p><dl class="section return"><dt>Returns</dt><dd>0 on success or a negative libuv error after cleanup. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="version__store_8c_source.html#l00174">174</a> of file <a class="el" href="version__store_8c_source.html">version_store.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="version__store_8c_source.html#l00177">177</a> of file <a class="el" href="version__store_8c_source.html">version_store.c</a>.</p>
 
 </div>
 </div>

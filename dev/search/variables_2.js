@@ -17,7 +17,8 @@ var searchData=
   ['client_5frecv_5flength_14',['client_recv_length',['../structnasfs__client__t.html#a463065bceb258acf4d378923844f6275',1,'nasfs_client_t']]],
   ['client_5ftimeout_15',['client_timeout',['../structserver__config__t.html#ae776094261d806bddce40d7076a787fa',1,'server_config_t']]],
   ['command_16',['command',['../structopen__request__t.html#a0711d073023390d99bfa569e84d65a7d',1,'open_request_t']]],
-  ['count_17',['count',['../structcli__output__t.html#ab1fb6154bd82bd39d9cfdb0b8f49de20',1,'cli_output_t']]],
-  ['create_5fonly_18',['create_only',['../structnasfs__client__request__t.html#aee14cf13c369032b3669cf07e409525a',1,'nasfs_client_request_t']]],
-  ['current_5fop_19',['current_op',['../structclient__transfer__t.html#a1815555cd3084d4c283e63afa96b8685',1,'client_transfer_t']]]
+  ['connect_5frequest_17',['connect_request',['../structnasfs__client__t.html#a951e3d10d4d8a7ea698f0df4186692d9',1,'nasfs_client_t']]],
+  ['count_18',['count',['../structcli__output__t.html#ab1fb6154bd82bd39d9cfdb0b8f49de20',1,'cli_output_t']]],
+  ['create_5fonly_19',['create_only',['../structnasfs__client__request__t.html#aee14cf13c369032b3669cf07e409525a',1,'nasfs_client_request_t']]],
+  ['current_5fop_20',['current_op',['../structclient__transfer__t.html#a1815555cd3084d4c283e63afa96b8685',1,'client_transfer_t']]]
 ];

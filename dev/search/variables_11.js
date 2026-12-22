@@ -22,14 +22,15 @@ var searchData=
   ['req_19',['req',['../structnasfs__write__ctx__t.html#a791e3e45bfd6e26beed8d49a482ebcbf',1,'nasfs_write_ctx_t::req'],['../structnasfs__fs__ctx__t.html#ad94ed112fb36bca2ff15be35984d1bfc',1,'nasfs_fs_ctx_t::req'],['../structfile__request__t.html#a6691d7d22ff0583e5baa007418b65c5f',1,'file_request_t::req'],['../structcheckpoint__request__t.html#ac672d52ac153fbb49224dec65ae42cc3',1,'checkpoint_request_t::req'],['../structpublish__request__t.html#a5219ad430562d39740d09790b492cd7b',1,'publish_request_t::req'],['../structopen__request__t.html#a182bf64b8ed08d021559d5d8738f8d1d',1,'open_request_t::req']]],
   ['requests_20',['requests',['../structcli__output__t.html#a54f68dbbf728a3d6f43efc1700a6ec45',1,'cli_output_t']]],
   ['reserved_21',['reserved',['../structnasfs__file__service__t.html#add41fb1e981e56fdd6d02dc6b097abc4',1,'nasfs_file_service_t']]],
-  ['reserved_5fbytes_22',['reserved_bytes',['../structnasfs__version__store__t.html#a0f4fb69be8fe5c8fe23c64c1dd8c650d',1,'nasfs_version_store_t']]],
+  ['reserved_5fbytes_22',['reserved_bytes',['../structnasfs__version__store__t.html#adb6cfce4621979e99237a087ada3aff6',1,'nasfs_version_store_t']]],
   ['resolve_5fpending_23',['resolve_pending',['../structclient__transfer__t.html#ac14267831c2bd43606c84bbf1eea57e6',1,'client_transfer_t']]],
   ['result_24',['result',['../structopen__request__t.html#ae80eb200ece267cc8f3555a9f070bcca',1,'open_request_t']]],
   ['results_25',['results',['../structnasfs__client__t.html#ae39acc857bd3a96a2b65861bc72f8973',1,'nasfs_client_t::results'],['../structcli__output__t.html#a4714580ca8c8cf8ec86fa56633c0045d',1,'cli_output_t::results']]],
   ['resumable_26',['resumable',['../structnasfs__file__service__t.html#a8af3f41ed8b3bba1990d3b245b60bec4',1,'nasfs_file_service_t']]],
-  ['resume_5fblocks_27',['resume_blocks',['../structclient__transfer__t.html#a5298254496a3172e16d51fd47d429598',1,'client_transfer_t']]],
-  ['resume_5ffd_28',['resume_fd',['../structclient__transfer__t.html#a5115d488c25f9f17acbba37e8e23a044',1,'client_transfer_t']]],
-  ['resume_5fproof_29',['resume_proof',['../structclient__transfer__t.html#afebc1adb50820fab83dd20141c91c9a1',1,'client_transfer_t']]],
-  ['resume_5ftoken_30',['resume_token',['../structclient__transfer__t.html#abae2c2c2fc7e84f54cfce82a2d3a0dbf',1,'client_transfer_t']]],
-  ['retention_31',['retention',['../structnasfs__version__store__t.html#aa501f99ccf2553eeff3bd3367f4e7915',1,'nasfs_version_store_t']]]
+  ['resume_5fafter_5fauth_27',['resume_after_auth',['../structnasfs__client__t.html#ac2d94ac2597fcff39d5f937b02e3206f',1,'nasfs_client_t']]],
+  ['resume_5fblocks_28',['resume_blocks',['../structclient__transfer__t.html#a5298254496a3172e16d51fd47d429598',1,'client_transfer_t']]],
+  ['resume_5ffd_29',['resume_fd',['../structclient__transfer__t.html#a5115d488c25f9f17acbba37e8e23a044',1,'client_transfer_t']]],
+  ['resume_5fproof_30',['resume_proof',['../structclient__transfer__t.html#afebc1adb50820fab83dd20141c91c9a1',1,'client_transfer_t']]],
+  ['resume_5ftoken_31',['resume_token',['../structclient__transfer__t.html#abae2c2c2fc7e84f54cfce82a2d3a0dbf',1,'client_transfer_t']]],
+  ['retention_32',['retention',['../structnasfs__version__store__t.html#aa501f99ccf2553eeff3bd3367f4e7915',1,'nasfs_version_store_t']]]
 ];
