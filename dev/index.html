@@ -125,7 +125,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('index.html',''
 Why NASFS?</h1>
 <p>On a NAS with a slow or heavily loaded CPU, SSH encryption can limit transfer speed, especially when SSH negotiates AES and the NAS lacks hardware AES acceleration. SSHFS makes the NAS decrypt incoming traffic and encrypt outgoing traffic even when the file contents are already encrypted.</p>
 <p>NASFS encrypts and decrypts file contents on the client. The NAS receives, stores, and serves the ciphertext, while NASFS protects control messages separately. The goal is higher throughput than SSHFS when the NAS CPU is the bottleneck.</p>
-<p>The <a class="el" href="md_docs_2VERSIONED__TRANSFERS.html#замер-на-целевом-nas" title="Замер на целевом NAS">target NAS benchmark</a> uses OpenSSH SFTP as its transfer baseline and measures throughput and NAS CPU time per GiB. See the <a class="el" href="md_REFACTOR__PLAN.html#критерий-производительности" title="Критерий производительности">performance criteria</a> for the target conditions and acceptance metrics.</p>
+<p>The <a class="el" href="md_docs_2VERSIONED__TRANSFERS.html#замер-на-целевом-nas" title="Замер на целевом NAS">target NAS benchmark</a> uses OpenSSH SFTP as its transfer baseline and measures throughput and NAS CPU time per GiB.</p>
 <h1 class="doxsection"><a class="anchor" id="quick-start"></a>
 Quick start</h1>
 <p>Use this walkthrough to build NASFS and test a file transfer on your machine.</p>
@@ -153,9 +153,7 @@ Documentation</h1>
 <li><a class="el" href="md_CONTRIBUTING.html" title="Contributing to NASFS">Contributing</a> · Run checks, build the Doxygen reference, and prepare a PR.</li>
 <li><a class="el" href="md_docs_2ARCHITECTURE.html" title="Карта кода NASFS">Code map</a> · Build targets, entry points, and module boundaries.</li>
 <li><a class="el" href="md_docs_2TRANSFERS.html" title="Передача и хранение файлов">Transfers and storage</a> · Container layout, publication, and recovery.</li>
-<li><a class="el" href="md_docs_2AUDIT.html" title="Открытые замечания NASFS">Open review items</a> · Current limits and outstanding checks.</li>
-<li><a class="el" href="md_docs_2DOXYGEN.html" title="Справка Doxygen и публикация Pages">Doxygen and Pages</a> · Build and preview the versioned documentation.</li>
-<li><a class="el" href="md_AGENTS.html" title="NASFS">Repository instructions</a> · Sources of truth and verification workflow. </li>
+<li><a class="el" href="md_docs_2DOXYGEN.html" title="Справка Doxygen и публикация Pages">Doxygen and Pages</a> · Build and preview the versioned documentation. </li>
 </ul>
 </div></div><!-- PageDoc -->
 <a href="doxygen_crawl.html"></a>

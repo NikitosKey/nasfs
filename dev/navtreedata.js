@@ -29,28 +29,7 @@ var NAVTREE =
     [ "Quick start", "index.html#quick-start", null ],
     [ "Documentation", "index.html#documentation", null ],
     [ "Contributing to NASFS", "md_CONTRIBUTING.html", null ],
-    [ "NASFS", "md_AGENTS.html", [
-      [ "Точка входа", "md_AGENTS.html#точка-входа", null ],
-      [ "Источник истины", "md_AGENTS.html#источник-истины", null ],
-      [ "Навигация и изменения", "md_AGENTS.html#навигация-и-изменения", null ],
-      [ "Безопасность C", "md_AGENTS.html#безопасность-c", null ]
-    ] ],
-    [ "Анализ C-кода NASFS", "md_ANALYSIS.html", [
-      [ "База компиляции и навигация в Codex", "md_ANALYSIS.html#база-компиляции-и-навигация-в-codex", null ],
-      [ "Повторяемые прогоны", "md_ANALYSIS.html#повторяемые-прогоны", null ],
-      [ "Граф кода Joern", "md_ANALYSIS.html#граф-кода-joern", null ],
-      [ "Периодический анализ CodeQL", "md_ANALYSIS.html#периодический-анализ-codeql", null ],
-      [ "Версии и происхождение инструментов", "md_ANALYSIS.html#версии-и-происхождение-инструментов", null ],
-      [ "Проверки сборки", "md_ANALYSIS.html#проверки-сборки", null ]
-    ] ],
-    [ "План рефакторинга NASFS", "md_REFACTOR__PLAN.html", [
-      [ "Точка продолжения", "md_REFACTOR__PLAN.html#точка-продолжения", null ],
-      [ "Критерий производительности", "md_REFACTOR__PLAN.html#критерий-производительности", null ],
-      [ "Будущий многопользовательский доступ", "md_REFACTOR__PLAN.html#будущий-многопользовательский-доступ", null ],
-      [ "Приёмка", "md_REFACTOR__PLAN.html#приёмка", null ]
-    ] ],
     [ "Карта кода NASFS", "md_docs_2ARCHITECTURE.html", null ],
-    [ "Открытые замечания NASFS", "md_docs_2AUDIT.html", null ],
     [ "Справка Doxygen и публикация Pages", "md_docs_2DOXYGEN.html", [
       [ "Источники версий", "md_docs_2DOXYGEN.html#источники-версий", null ]
     ] ],
@@ -124,8 +103,8 @@ var NAVTREEINDEX =
 [
 "annotated.html",
 "handshake_8c.html#a2d0398406bbdb7fb748aa78a7aecf8e5",
-"session_8c.html#a80d849ff64b270f9cdd0789f36250a8c",
-"structnasfs__file__service__t.html#a2d85605af48d986e71396155e5f45d04"
+"session__internal_8h.html",
+"structnasfs__file__service__t.html#ab2d894dcae363618d810ac6097deed93"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';
