@@ -6,7 +6,6 @@ var structserver__config__t =
     [ "author_public_key", "structserver__config__t.html#a82b363747c8f53e7375ab4c74417a120", null ],
     [ "authorized_keys_file", "structserver__config__t.html#add99949db0125d3a408b09a4b949c48c", null ],
     [ "bind_address", "structserver__config__t.html#abc22316772b2290ede97a4bd321816db", null ],
-    [ "block_size", "structserver__config__t.html#a46c466c4bdba573ecf082b646b4208c0", null ],
     [ "cipher_algorithms", "structserver__config__t.html#ab659465734e70e3a5b31a1485ea024f6", null ],
     [ "client_timeout", "structserver__config__t.html#ae776094261d806bddce40d7076a787fa", null ],
     [ "daemon_mode", "structserver__config__t.html#aec781c8ff1aacf10bcfd8d44e82f5f3c", null ],
